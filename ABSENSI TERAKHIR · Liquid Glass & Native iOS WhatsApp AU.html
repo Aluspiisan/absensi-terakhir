@@ -1,0 +1,2414 @@
+<!DOCTYPE html>
+<html lang="id" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>ABSENSI TERAKHIR · iOS Liquid Glass AU</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Lora:ital,wght@0,400;0,500;0,600;1,400&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['-apple-system', 'BlinkMacSystemFont', '"SF Pro Display"', '"Inter"', 'sans-serif'],
+            serif: ['"Lora"', 'Georgia', 'serif'],
+            mono: ['"JetBrains Mono"', 'monospace'],
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      background: radial-gradient(circle at 50% 18%, #151d33 0%, #040509 80%);
+      color: #f8fafc;
+      margin: 0;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      font-family: -apple-system, BlinkMacSystemFont, 'Inter', sans-serif;
+    }
+
+    /* Realistic iPhone 16 Pro Chassis on Desktop, Edge-to-Edge on Mobile */
+    .iphone-chassis {
+      width: 100vw;
+      height: 100vh;
+      height: 100dvh;
+      position: relative;
+      overflow: hidden;
+      background: #04060b;
+      display: flex;
+      flex-direction: column;
+    }
+
+    @media (min-width: 640px) {
+      .iphone-chassis {
+        width: 406px;
+        height: 852px;
+        max-height: 95vh;
+        border-radius: 56px;
+        border: 11px solid #1b1e29;
+        box-shadow:
+          0 0 0 1.5px rgba(255, 255, 255, 0.22),
+          0 35px 90px -10px rgba(0, 0, 0, 0.92),
+          0 0 100px rgba(56, 189, 248, 0.14);
+      }
+    }
+
+    /* Atmospheric Luminous Midnight Wallpaper so Liquid Glass Refracts Richly */
+    .arunika-wallpaper {
+      background:
+        radial-gradient(circle at 18% 14%, rgba(56, 189, 248, 0.34), transparent 44%),
+        radial-gradient(circle at 86% 24%, rgba(244, 63, 94, 0.25), transparent 45%),
+        radial-gradient(circle at 25% 76%, rgba(99, 102, 241, 0.28), transparent 48%),
+        radial-gradient(circle at 78% 85%, rgba(14, 165, 233, 0.22), transparent 45%),
+        linear-gradient(180deg, #070b16 0%, #0d1528 52%, #05070d 100%);
+    }
+
+    /* =====================================================================
+       TRUE APPLE iOS LIQUID GLASS DESIGN SYSTEM
+       Multi-layered translucent refraction + specular top/left rim highlights
+    ====================================================================== */
+    .liquid-glass {
+      background: linear-gradient(
+        135deg,
+        rgba(255, 255, 255, 0.17) 0%,
+        rgba(255, 255, 255, 0.06) 52%,
+        rgba(255, 255, 255, 0.11) 100%
+      );
+      backdrop-filter: blur(32px) saturate(210%);
+      -webkit-backdrop-filter: blur(32px) saturate(210%);
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      box-shadow:
+        inset 0 1px 1px rgba(255, 255, 255, 0.48),
+        inset 0 -1px 1px rgba(255, 255, 255, 0.09),
+        0 14px 36px rgba(0, 0, 0, 0.44);
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+                  background 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+                  box-shadow 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .liquid-glass:active {
+      transform: scale(0.975);
+      background: linear-gradient(
+        135deg,
+        rgba(255, 255, 255, 0.23) 0%,
+        rgba(255, 255, 255, 0.09) 100%
+      );
+    }
+
+    .liquid-glass-dark {
+      background: linear-gradient(
+        145deg,
+        rgba(18, 24, 38, 0.82) 0%,
+        rgba(9, 12, 20, 0.90) 100%
+      );
+      backdrop-filter: blur(36px) saturate(200%);
+      -webkit-backdrop-filter: blur(36px) saturate(200%);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      box-shadow:
+        inset 0 1px 1px rgba(255, 255, 255, 0.30),
+        inset 0 -1px 1px rgba(255, 255, 255, 0.05),
+        0 20px 50px rgba(0, 0, 0, 0.65);
+    }
+
+    .liquid-pill {
+      background: linear-gradient(
+        180deg,
+        rgba(255, 255, 255, 0.19) 0%,
+        rgba(255, 255, 255, 0.07) 100%
+      );
+      backdrop-filter: blur(26px) saturate(195%);
+      -webkit-backdrop-filter: blur(26px) saturate(195%);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      box-shadow:
+        inset 0 1px 0.5px rgba(255, 255, 255, 0.52),
+        0 8px 20px rgba(0, 0, 0, 0.35);
+      transition: all 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .liquid-pill:hover {
+      background: linear-gradient(
+        180deg,
+        rgba(255, 255, 255, 0.25) 0%,
+        rgba(255, 255, 255, 0.11) 100%
+      );
+    }
+
+    .liquid-pill:active {
+      transform: scale(0.96);
+    }
+
+    .liquid-dock {
+      background: linear-gradient(
+        180deg,
+        rgba(255, 255, 255, 0.20) 0%,
+        rgba(255, 255, 255, 0.08) 100%
+      );
+      backdrop-filter: blur(36px) saturate(220%);
+      -webkit-backdrop-filter: blur(36px) saturate(220%);
+      border: 1px solid rgba(255, 255, 255, 0.26);
+      box-shadow:
+        inset 0 1px 1px rgba(255, 255, 255, 0.52),
+        0 18px 38px rgba(0, 0, 0, 0.52);
+    }
+
+    /* =====================================================================
+       NATIVE iOS WHATSAPP DARK MODE WALLPAPER & BUBBLE TAILS
+    ====================================================================== */
+    .wa-ios-wallpaper {
+      background-color: #0b141a;
+      background-image: url("data:image/svg+xml,%3Csvg width='88' height='88' viewBox='0 0 88 88' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='%23ffffff' stroke-opacity='0.035' stroke-width='1.2'%3E%3Cpath d='M16 18c3-3 8-3 11 0s3 8 0 11-8 3-11 0-3-8 0-11z'/%3E%3Cpath d='M58 14l8 5-4 8-8-5z'/%3E%3Cpath d='M20 62l7-4 5 7-7 4z'/%3E%3Ccircle cx='66' cy='64' r='5'/%3E%3Cpath d='M42 38h8v8h-8z'/%3E%3Cpath d='M12 42c4-2 8 2 12 0'/%3E%3Cpath d='M62 40c3 3 7-1 10 2'/%3E%3C/g%3E%3C/svg%3E");
+    }
+
+    .wa-bubble-in {
+      background: #202c33;
+      color: #e9edef;
+      position: relative;
+    }
+    .wa-bubble-in.has-tail::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: -7px;
+      width: 12px;
+      height: 16px;
+      background: #202c33;
+      clip-path: polygon(100% 0, 0 0, 100% 100%);
+    }
+
+    .wa-bubble-out {
+      background: #005c4b;
+      color: #e9edef;
+      position: relative;
+    }
+    .wa-bubble-out.has-tail::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      right: -7px;
+      width: 12px;
+      height: 16px;
+      background: #005c4b;
+      clip-path: polygon(0 0, 100% 0, 0 100%);
+    }
+
+    /* Blinking Cursor in Input Box During Player Typing Animation */
+    @keyframes cursorBlink {
+      0%, 49% { opacity: 1; }
+      50%, 100% { opacity: 0; }
+    }
+    .typing-cursor {
+      display: inline-block;
+      width: 1.5px;
+      height: 14px;
+      background-color: #38bdf8;
+      vertical-align: middle;
+      margin-left: 1px;
+      animation: cursorBlink 0.75s infinite;
+    }
+
+    /* 3-Dot WhatsApp Typing Bounce */
+    @keyframes waDotBounce {
+      0%, 60%, 100% { transform: translateY(0); opacity: 0.45; }
+      30% { transform: translateY(-4px); opacity: 1; }
+    }
+    .wa-typing-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 9999px;
+      background-color: #8696a0;
+      display: inline-block;
+      animation: waDotBounce 1.2s infinite ease-in-out;
+    }
+    .wa-typing-dot:nth-child(2) { animation-delay: 0.16s; }
+    .wa-typing-dot:nth-child(3) { animation-delay: 0.32s; }
+
+    /* Blue Wet Notebook Paper Texture */
+    .blue-notebook-page {
+      background:
+        repeating-linear-gradient(
+          transparent,
+          transparent 27px,
+          rgba(96, 165, 250, 0.16) 28px
+        ),
+        radial-gradient(circle at 85% 15%, rgba(56, 189, 248, 0.14), transparent 45%),
+        linear-gradient(180deg, rgba(13, 25, 43, 0.92) 0%, rgba(9, 18, 32, 0.96) 100%);
+      border: 1px solid rgba(147, 197, 253, 0.28);
+      box-shadow:
+        inset 0 1px 1px rgba(255, 255, 255, 0.25),
+        inset 0 0 32px rgba(2, 6, 23, 0.85);
+    }
+
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+    /* iOS Squircle Icon with Glass Top Edge */
+    .squircle {
+      border-radius: 24%;
+      box-shadow:
+        0 10px 20px rgba(0, 0, 0, 0.45),
+        inset 0 1px 1px rgba(255, 255, 255, 0.45);
+    }
+
+    /* Spring Animations */
+    @keyframes springPop {
+      0% { opacity: 0; transform: scale(0.94) translateY(8px); }
+      100% { opacity: 1; transform: scale(1) translateY(0); }
+    }
+    .animate-pop {
+      animation: springPop 0.34s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    @keyframes appSpringOpen {
+      0% { opacity: 0; transform: scale(0.92); border-radius: 38px; }
+      100% { opacity: 1; transform: scale(1); border-radius: 0px; }
+    }
+    .animate-app {
+      animation: appSpringOpen 0.28s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    @keyframes inkBleed {
+      0% { opacity: 0; filter: blur(4px); letter-spacing: 0.06em; }
+      100% { opacity: 1; filter: blur(0px); letter-spacing: 0.01em; }
+    }
+    .ink-appear {
+      animation: inkBleed 1.1s ease-out forwards;
+    }
+
+    @keyframes flickerLight {
+      0%, 100% { opacity: 1; }
+      46% { opacity: 0.96; }
+      48% { opacity: 0.35; }
+      50% { opacity: 0.98; }
+      83% { opacity: 0.92; }
+      85% { opacity: 0.25; }
+      87% { opacity: 1; }
+    }
+    .corridor-flicker {
+      animation: flickerLight 5s infinite;
+    }
+
+    @keyframes pulseRing {
+      0% { transform: scale(0.95); opacity: 0.85; }
+      75% { transform: scale(1.32); opacity: 0; }
+      100% { transform: scale(1.32); opacity: 0; }
+    }
+    .call-pulse {
+      animation: pulseRing 1.7s infinite ease-out;
+    }
+
+    @keyframes waveBar {
+      0%, 100% { height: 22%; }
+      50% { height: 92%; }
+    }
+    .wave-active span:nth-child(1) { animation: waveBar 0.7s infinite 0.0s; }
+    .wave-active span:nth-child(2) { animation: waveBar 0.7s infinite 0.15s; }
+    .wave-active span:nth-child(3) { animation: waveBar 0.7s infinite 0.3s; }
+    .wave-active span:nth-child(4) { animation: waveBar 0.7s infinite 0.1s; }
+    .wave-active span:nth-child(5) { animation: waveBar 0.7s infinite 0.25s; }
+    .wave-active span:nth-child(6) { animation: waveBar 0.7s infinite 0.4s; }
+
+    /* Falling Rain on Lockscreen */
+    .rain-line {
+      position: absolute;
+      width: 1px;
+      height: 48px;
+      background: linear-gradient(to bottom, transparent, rgba(186, 230, 253, 0.28));
+      animation: rainFall linear infinite;
+      pointer-events: none;
+    }
+    @keyframes rainFall {
+      0% { transform: translateY(-60px); }
+      100% { transform: translateY(880px); }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- =================================================================
+       MAIN IPHONE SIMULATOR CHASSIS
+  ================================================================== -->
+  <main id="iphone" class="iphone-chassis arunika-wallpaper select-none">
+
+    <!-- TOP iOS STATUS BAR & LIQUID GLASS DYNAMIC ISLAND -->
+    <header class="relative z-40 px-6 pt-3 pb-2 flex items-center justify-between text-xs font-semibold text-white shrink-0">
+      <span id="status-time" class="tracking-tight w-12 font-mono">23:47</span>
+
+      <!-- Interactive Dynamic Island -->
+      <button
+        id="dynamic-island"
+        onclick="handleIslandClick()"
+        class="h-7 min-w-[116px] max-w-[248px] px-3 bg-black/95 rounded-full flex items-center justify-center gap-2 transition-all duration-300 shadow-xl border border-white/20 cursor-pointer overflow-hidden"
+        style="box-shadow: inset 0 1px 0.5px rgba(255,255,255,0.32), 0 8px 20px rgba(0,0,0,0.6);"
+      >
+        <span id="island-dot" class="w-2 h-2 rounded-full bg-sky-400 hidden shrink-0 animate-pulse"></span>
+        <span id="island-text" class="text-[11px] font-medium text-slate-100 truncate"></span>
+        <span class="w-2.5 h-2.5 rounded-full bg-[#101626] border border-white/15 ml-auto shrink-0"></span>
+      </button>
+
+      <!-- Signal, Audio Toggle & Battery -->
+      <div class="flex items-center gap-2 w-16 justify-end">
+        <button onclick="toggleAudio()" id="btn-audio-status" title="Suara Efek & Ketikan" class="text-[11px] opacity-90 hover:opacity-100 cursor-pointer">
+          🔊
+        </button>
+        <div class="w-5 h-2.5 border border-white/65 rounded-[3px] p-[1px] flex items-center">
+          <div id="battery-bar" class="w-2.5 h-full bg-rose-400 rounded-[1px]"></div>
+        </div>
+      </div>
+    </header>
+
+    <!-- ===============================================================
+         LAYER 0: COVER & PROLOGUE ENTRY OVERLAY (LIQUID GLASS)
+    ================================================================ -->
+    <section id="intro-cover" class="absolute inset-0 z-50 liquid-glass-dark flex flex-col justify-between p-6 pt-12 pb-8 overflow-y-auto no-scrollbar">
+      <div class="space-y-2.5 text-center mt-2">
+        <span class="inline-block px-3 py-1 rounded-full text-[10px] font-bold tracking-widest uppercase liquid-pill text-rose-200">
+          HORROR • SUPERNATURAL • PSYCHOLOGICAL DRAMA
+        </span>
+        <h1 class="text-3xl font-serif font-semibold tracking-tight text-white pt-1 drop-shadow">
+          ABSENSI TERAKHIR
+        </h1>
+        <p class="text-[11px] font-mono text-sky-300">
+          SMA ARUNIKA • KELAS 12 IPA 2 • PUKUL 23.47
+        </p>
+      </div>
+
+      <div class="liquid-glass rounded-[28px] p-5 space-y-3.5 my-4">
+        <p class="font-serif text-xs sm:text-sm text-slate-100 leading-relaxed">
+          Ada satu nama yang selalu muncul di daftar absensi kelas 12 IPA 2. Namanya tidak pernah dipanggil oleh guru. Tidak pernah menjawab ketika ditanya. Bahkan, tidak ada satu pun murid yang mengingat wajahnya.
+        </p>
+        <p class="font-serif italic text-xs text-sky-200 leading-relaxed border-l-2 border-sky-400 pl-3">
+          "Namun, setiap malam Jumat, kursi di sebelah jendela selalu terisi."
+        </p>
+        <div class="pt-2.5 border-t border-white/15 flex items-center justify-between text-[11px] text-slate-300">
+          <span>Peran Kamu: <strong class="text-white">Raka Aditya</strong></span>
+          <span>Durasi: <strong class="text-white">8 Bab + Epilog</strong></span>
+        </div>
+      </div>
+
+      <div class="space-y-2.5">
+        <button
+          onclick="startPrologueScene()"
+          class="w-full py-3.5 rounded-2xl bg-sky-400 hover:bg-sky-300 text-slate-950 font-bold text-sm active:scale-[0.98] transition shadow-lg shadow-sky-400/25 cursor-pointer"
+        >
+          Mulai Membaca (Prolog — 23.47)
+        </button>
+        <button
+          onclick="skipToLockScreen()"
+          class="w-full py-3 rounded-2xl liquid-pill text-xs font-semibold text-white transition cursor-pointer"
+        >
+          Langsung Buka Ponsel Raka
+        </button>
+      </div>
+    </section>
+
+    <!-- ===============================================================
+         LAYER 1: FULL-SCREEN CINEMATIC STORY READER (LIQUID GLASS)
+    ================================================================ -->
+    <section id="story-reader-modal" class="hidden absolute inset-0 z-50 bg-[#050811]/95 backdrop-blur-2xl flex flex-col justify-between overflow-hidden">
+      <!-- Reader Header -->
+      <div class="px-5 pt-11 pb-3.5 border-b border-white/15 liquid-glass-dark flex items-center justify-between shrink-0">
+        <div>
+          <p id="reader-act-tag" class="text-[10px] font-mono uppercase tracking-widest text-sky-300">PROLOG</p>
+          <h2 id="reader-act-title" class="text-sm font-serif font-semibold text-white">Nama yang Tidak Seharusnya Ada</h2>
+        </div>
+        <button onclick="closeStoryReader()" class="px-3.5 py-1.5 rounded-full liquid-pill text-[11px] font-semibold text-white cursor-pointer">
+          Ke Ponsel ›
+        </button>
+      </div>
+
+      <!-- Scrollable Novel Content -->
+      <div id="reader-scroll-area" class="flex-1 overflow-y-auto px-5 py-5 space-y-4 no-scrollbar">
+        <div id="reader-body" class="font-serif text-[14.5px] text-slate-100 leading-[1.85] space-y-4"></div>
+      </div>
+
+      <!-- Reader Footer Action -->
+      <div id="reader-footer" class="p-4 border-t border-white/15 liquid-glass-dark shrink-0">
+        <button id="reader-continue-btn" onclick="closeStoryReader()" class="w-full py-3.5 rounded-2xl bg-white text-black font-bold text-xs hover:bg-slate-200 transition shadow-lg cursor-pointer">
+          Lanjutkan ke Ponsel Raka
+        </button>
+      </div>
+    </section>
+
+    <!-- ===============================================================
+         LAYER 2: iOS LOCK SCREEN (LIQUID GLASS NOTIFICATIONS)
+    ================================================================ -->
+    <section id="lock-screen" class="hidden flex-1 flex flex-col justify-between px-5 pt-5 pb-5 z-30 relative overflow-hidden">
+      <div id="rain-container" class="absolute inset-0 pointer-events-none"></div>
+
+      <!-- Clock & Date -->
+      <div class="text-center mt-2 relative z-10">
+        <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full liquid-pill text-slate-100 text-[11px] font-medium mb-2">
+          <span>Malam Jumat • SMA Arunika</span>
+        </div>
+        <div id="lock-clock" class="text-[74px] leading-none font-bold tracking-tight text-white/95 drop-shadow-lg">
+          23:47
+        </div>
+        <p class="text-xs text-sky-200/90 mt-2 font-medium">Hujan Deras • 19°C • Gedung C Terkunci</p>
+      </div>
+
+      <!-- Liquid Glass Lockscreen Notifications -->
+      <div class="space-y-3 my-auto relative z-10">
+        <div onclick="unlockPhone('whatsapp')" class="liquid-glass rounded-[24px] p-3.5 cursor-pointer animate-pop">
+          <div class="flex items-center justify-between mb-1">
+            <div class="flex items-center gap-2">
+              <div class="w-5 h-5 rounded-md bg-[#25D366] flex items-center justify-center text-[10px] font-bold text-white shadow">W</div>
+              <span class="text-[11px] font-semibold uppercase tracking-wider text-slate-200">WhatsApp • Dimas Pratama</span>
+            </div>
+            <span class="text-[10px] text-slate-300">baru saja</span>
+          </div>
+          <p class="text-xs text-white leading-snug">
+            Rak, lo tadi denger suara dari kursi pojok belakang kan?! Merinding sekelas anjir...
+          </p>
+        </div>
+
+        <div onclick="unlockPhone('notebook')" class="liquid-glass rounded-[24px] p-3.5 cursor-pointer animate-pop" style="animation-delay: 120ms;">
+          <div class="flex items-center justify-between mb-1">
+            <div class="flex items-center gap-2">
+              <div class="w-5 h-5 rounded-md bg-sky-500 flex items-center justify-center text-[10px] font-bold text-white shadow">📘</div>
+              <span class="text-[11px] font-semibold uppercase tracking-wider text-slate-200">Buku Biru</span>
+            </div>
+            <span class="text-[10px] text-rose-300 font-semibold">Halaman Berubah</span>
+          </div>
+          <p class="text-xs text-sky-100 leading-snug italic">
+            "JANGAN PERCAYA SIAPA PUN YANG MASIH BISA MELIHATKU."
+          </p>
+        </div>
+      </div>
+
+      <!-- Liquid Glass Unlock Bar -->
+      <div class="flex flex-col items-center gap-3 relative z-10">
+        <button
+          onclick="unlockPhone(null)"
+          class="px-6 py-2.5 rounded-full liquid-pill text-xs font-semibold text-white cursor-pointer"
+        >
+          Ketuk untuk Membuka Ponsel Raka
+        </button>
+        <div class="w-32 h-1 bg-white/80 rounded-full"></div>
+      </div>
+    </section>
+
+    <!-- ===============================================================
+         LAYER 3: iOS HOME SCREEN (LIQUID GLASS WIDGETS & DOCK)
+    ================================================================ -->
+    <section id="home-screen" class="hidden flex-1 flex flex-col justify-between px-5 pt-2 pb-3 z-20 overflow-y-auto no-scrollbar">
+
+      <!-- Top Liquid Glass Widgets Row -->
+      <div class="grid grid-cols-2 gap-3 mt-1">
+        <!-- Current Chapter / Quest Widget -->
+        <div onclick="openCurrentChapterModal()" class="liquid-glass rounded-[28px] p-3.5 flex flex-col justify-between h-36 cursor-pointer">
+          <div class="flex items-center justify-between">
+            <span id="widget-bab-badge" class="px-2.5 py-0.5 rounded-full bg-sky-400/25 border border-sky-300/30 text-sky-200 text-[10px] font-bold">BAB 1</span>
+            <span class="text-[10px] text-slate-200">📖 Naskah</span>
+          </div>
+          <div>
+            <p id="widget-bab-title" class="text-xs font-bold text-white leading-snug line-clamp-2">Kursi Kosong di Sudut Kelas</p>
+            <p id="widget-quest-hint" class="text-[10px] text-amber-200 mt-1.5 leading-tight line-clamp-2">
+              → Balas WhatsApp Dimas & cek Buku Biru
+            </p>
+          </div>
+        </div>
+
+        <!-- Absensi 12 IPA 2 Live Status Widget -->
+        <div onclick="openApp('absensi')" class="liquid-glass rounded-[28px] p-3.5 flex flex-col justify-between h-36 cursor-pointer">
+          <div class="flex items-center justify-between">
+            <p class="text-[10px] font-bold uppercase tracking-wider text-rose-300">12 IPA 2</p>
+            <span class="w-2 h-2 rounded-full bg-rose-400 animate-ping"></span>
+          </div>
+          <div>
+            <p class="text-lg font-bold text-white leading-tight">Absensi</p>
+            <p id="widget-absensi-status" class="text-[10px] text-slate-200 mt-1">
+              1 Nama Tidak Tercatat: <span class="text-rose-200 font-semibold">Alana P.</span>
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- App Icon Grid -->
+      <div class="grid grid-cols-4 gap-y-5 gap-x-3 my-auto py-3">
+        <!-- 1. WhatsApp -->
+        <button onclick="openApp('whatsapp')" class="flex flex-col items-center gap-1.5 relative group cursor-pointer">
+          <div class="w-14 h-14 squircle bg-gradient-to-b from-[#49e670] to-[#1ebe57] flex items-center justify-center text-white group-active:scale-90 transition">
+            <svg class="w-8 h-8" fill="currentColor" viewBox="0 0 24 24"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91C2.13 13.66 2.59 15.36 3.45 16.86L2.05 22L7.3 20.62C8.75 21.41 10.38 21.83 12.04 21.83C17.5 21.83 21.95 17.38 21.95 11.92C21.95 9.27 20.92 6.78 19.05 4.91C17.18 3.03 14.69 2 12.04 2Z"/></svg>
+          </div>
+          <span id="badge-whatsapp" class="absolute -top-1 right-1 min-w-[20px] h-5 px-1.5 rounded-full bg-rose-500 text-white text-[11px] font-bold flex items-center justify-center shadow-md border border-white/30">2</span>
+          <span class="text-[11px] text-white font-medium drop-shadow">WhatsApp</span>
+        </button>
+
+        <!-- 2. Buku Biru -->
+        <button onclick="openApp('notebook')" class="flex flex-col items-center gap-1.5 relative group cursor-pointer">
+          <div class="w-14 h-14 squircle bg-gradient-to-b from-sky-400 to-blue-700 flex items-center justify-center text-white group-active:scale-90 transition">
+            <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/></svg>
+          </div>
+          <span id="badge-notebook" class="absolute -top-1 right-1 min-w-[20px] h-5 px-1.5 rounded-full bg-rose-500 text-white text-[11px] font-bold flex items-center justify-center shadow-md border border-white/30">1</span>
+          <span class="text-[11px] text-white font-medium drop-shadow">Buku Biru</span>
+        </button>
+
+        <!-- 3. Photos -->
+        <button onclick="openApp('photos')" class="flex flex-col items-center gap-1.5 relative group cursor-pointer">
+          <div class="w-14 h-14 squircle bg-white/95 flex items-center justify-center group-active:scale-90 transition">
+            <svg class="w-9 h-9" viewBox="0 0 24 24">
+              <circle cx="12" cy="6" r="3.5" fill="#fb7185"/>
+              <circle cx="17.2" cy="9" r="3.5" fill="#fbbf24"/>
+              <circle cx="17.2" cy="15" r="3.5" fill="#34d399"/>
+              <circle cx="12" cy="18" r="3.5" fill="#38bdf8"/>
+              <circle cx="6.8" cy="15" r="3.5" fill="#818cf8"/>
+              <circle cx="6.8" cy="9" r="3.5" fill="#c084fc"/>
+            </svg>
+          </div>
+          <span id="badge-photos" class="hidden absolute -top-1 right-1 min-w-[20px] h-5 px-1.5 rounded-full bg-rose-500 text-white text-[11px] font-bold flex items-center justify-center shadow-md border border-white/30">1</span>
+          <span class="text-[11px] text-white font-medium drop-shadow">Photos</span>
+        </button>
+
+        <!-- 4. Surat & Suara -->
+        <button onclick="openApp('notes')" class="flex flex-col items-center gap-1.5 relative group cursor-pointer">
+          <div class="w-14 h-14 squircle bg-white/95 flex flex-col overflow-hidden group-active:scale-90 transition">
+            <div class="h-4 bg-amber-400 w-full"></div>
+            <div class="flex-1 flex flex-col justify-center px-2 gap-1">
+              <div class="h-[2px] bg-slate-400 w-full"></div>
+              <div class="h-[2px] bg-slate-400 w-4/5"></div>
+              <div class="h-[2px] bg-slate-400 w-3/5"></div>
+            </div>
+          </div>
+          <span id="badge-notes" class="hidden absolute -top-1 right-1 min-w-[20px] h-5 px-1.5 rounded-full bg-rose-500 text-white text-[11px] font-bold flex items-center justify-center shadow-md border border-white/30">1</span>
+          <span class="text-[11px] text-white font-medium drop-shadow">Surat & Suara</span>
+        </button>
+
+        <!-- 5. Gedung C -->
+        <button onclick="openApp('gedungc')" class="flex flex-col items-center gap-1.5 relative group cursor-pointer">
+          <div class="w-14 h-14 squircle bg-gradient-to-b from-rose-600 to-slate-950 flex items-center justify-center text-rose-100 group-active:scale-90 transition">
+            <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"/></svg>
+          </div>
+          <span id="badge-gedungc" class="hidden absolute -top-1 right-1 min-w-[20px] h-5 px-1.5 rounded-full bg-rose-500 text-white text-[11px] font-bold flex items-center justify-center shadow-md border border-white/30">!</span>
+          <span class="text-[11px] text-white font-medium drop-shadow">Gedung C</span>
+        </button>
+
+        <!-- 6. Menfess X -->
+        <button onclick="openApp('twitter')" class="flex flex-col items-center gap-1.5 relative group cursor-pointer">
+          <div class="w-14 h-14 squircle bg-gradient-to-b from-neutral-800 to-black flex items-center justify-center text-white group-active:scale-90 transition">
+            <svg class="w-7 h-7" fill="currentColor" viewBox="0 0 24 24"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+          </div>
+          <span id="badge-twitter" class="absolute -top-1 right-1 min-w-[20px] h-5 px-1.5 rounded-full bg-rose-500 text-white text-[11px] font-bold flex items-center justify-center shadow-md border border-white/30">1</span>
+          <span class="text-[11px] text-white font-medium drop-shadow">Menfess X</span>
+        </button>
+
+        <!-- 7. Phone -->
+        <button onclick="openApp('phone')" class="flex flex-col items-center gap-1.5 relative group cursor-pointer">
+          <div class="w-14 h-14 squircle bg-gradient-to-b from-green-400 to-emerald-600 flex items-center justify-center text-white group-active:scale-90 transition">
+            <svg class="w-7 h-7" fill="currentColor" viewBox="0 0 24 24"><path d="M6.62 10.79a15.05 15.05 0 006.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg>
+          </div>
+          <span id="badge-phone" class="hidden absolute -top-1 right-1 min-w-[20px] h-5 px-1.5 rounded-full bg-rose-500 text-white text-[11px] font-bold flex items-center justify-center shadow-md border border-white/30">1</span>
+          <span class="text-[11px] text-white font-medium drop-shadow">Phone</span>
+        </button>
+
+        <!-- 8. Daftar Bab -->
+        <button onclick="openApp('chapters')" class="flex flex-col items-center gap-1.5 relative group cursor-pointer">
+          <div class="w-14 h-14 squircle bg-gradient-to-b from-indigo-500 to-slate-800 flex items-center justify-center text-white group-active:scale-90 transition">
+            <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h7"/></svg>
+          </div>
+          <span class="text-[11px] text-white font-medium drop-shadow">Daftar Bab</span>
+        </button>
+      </div>
+
+      <!-- Liquid Glass Floating Dock -->
+      <div class="liquid-dock rounded-[30px] p-2.5 flex items-center justify-around">
+        <button onclick="openApp('whatsapp')" class="w-12 h-12 squircle bg-gradient-to-b from-[#49e670] to-[#1ebe57] flex items-center justify-center text-white active:scale-90 transition cursor-pointer">
+          <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91C2.13 13.66 2.59 15.36 3.45 16.86L2.05 22L7.3 20.62C8.75 21.41 10.38 21.83 12.04 21.83C17.5 21.83 21.95 17.38 21.95 11.92C21.95 9.27 20.92 6.78 19.05 4.91C17.18 3.03 14.69 2 12.04 2Z"/></svg>
+        </button>
+        <button onclick="openApp('notebook')" class="w-12 h-12 squircle bg-gradient-to-b from-sky-400 to-blue-700 flex items-center justify-center text-white active:scale-90 transition cursor-pointer">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/></svg>
+        </button>
+        <button onclick="openApp('gedungc')" class="w-12 h-12 squircle bg-gradient-to-b from-rose-600 to-slate-950 flex items-center justify-center text-white active:scale-90 transition cursor-pointer">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5"/></svg>
+        </button>
+        <button onclick="openApp('chapters')" class="w-12 h-12 squircle bg-gradient-to-b from-indigo-500 to-slate-800 flex items-center justify-center text-white active:scale-90 transition cursor-pointer">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z"/></svg>
+        </button>
+      </div>
+    </section>
+
+    <!-- ===============================================================
+         LAYER 4: ACTIVE APP WINDOW CONTAINER
+    ================================================================ -->
+    <section id="app-container" class="hidden flex-1 flex flex-col bg-[#080a0f] z-30 overflow-hidden animate-app">
+      <div id="app-viewport" class="flex-1 flex flex-col overflow-hidden"></div>
+      <!-- iOS Home Indicator Bar -->
+      <div id="home-bar-footer" class="py-2 bg-[#0b141a] flex justify-center shrink-0">
+        <button onclick="goHome()" aria-label="Home" class="w-36 h-1.5 rounded-full bg-white/65 hover:bg-white transition cursor-pointer"></button>
+      </div>
+    </section>
+
+    <!-- ===============================================================
+         LAYER 5: INCOMING CALL FULL-SCREEN OVERLAY (ALANA 03:17)
+    ================================================================ -->
+    <section id="incoming-call-screen" class="hidden absolute inset-0 z-50 bg-gradient-to-b from-slate-950/95 via-[#0a0f1d]/95 to-black/95 backdrop-blur-2xl flex flex-col justify-between p-7 pt-14 pb-10">
+      <div class="text-center space-y-1.5">
+        <p id="call-label-top" class="text-[11px] font-mono uppercase tracking-widest text-rose-400 font-semibold">
+          PANGGILAN MASUK • NOMOR TIDAK DIKENAL
+        </p>
+        <h2 id="call-caller-name" class="text-2xl font-serif font-bold text-white">Alana Prameswari</h2>
+        <p id="call-timer-text" class="text-xs font-mono text-slate-300">23:47 • SMA Arunika</p>
+      </div>
+
+      <!-- Pulsing Liquid Glass Avatar -->
+      <div class="relative mx-auto flex items-center justify-center my-2">
+        <div class="absolute w-32 h-32 rounded-full bg-sky-400/25 call-pulse"></div>
+        <div class="w-24 h-24 rounded-full liquid-glass flex items-center justify-center text-3xl font-serif text-white relative z-10">
+          A
+        </div>
+      </div>
+
+      <!-- Interactive Call Dialogue & Choices -->
+      <div id="call-dialogue-panel" class="hidden liquid-glass rounded-[24px] p-4 space-y-3 max-h-64 overflow-y-auto no-scrollbar">
+        <p id="call-script-line" class="font-serif text-xs sm:text-sm text-slate-100 leading-relaxed"></p>
+        <div id="call-choice-buttons" class="space-y-2 pt-1"></div>
+      </div>
+
+      <!-- Controls -->
+      <div id="call-bottom-controls" class="flex items-center justify-around px-4">
+        <button id="btn-end-call" onclick="finishCallSequence()" class="flex flex-col items-center gap-2 cursor-pointer">
+          <div class="w-14 h-14 rounded-full bg-rose-600 hover:bg-rose-500 flex items-center justify-center text-white shadow-lg transition">
+            <svg class="w-6 h-6 rotate-[135deg]" fill="currentColor" viewBox="0 0 24 24"><path d="M6.62 10.79a15.05 15.05 0 006.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg>
+          </div>
+          <span id="call-decline-text" class="text-[11px] text-slate-300">Tolak</span>
+        </button>
+
+        <button id="btn-answer-call" onclick="answerAlanaCall()" class="flex flex-col items-center gap-2 cursor-pointer">
+          <div class="w-14 h-14 rounded-full bg-emerald-500 hover:bg-emerald-400 flex items-center justify-center text-white shadow-lg transition animate-bounce">
+            <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24"><path d="M6.62 10.79a15.05 15.05 0 006.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg>
+          </div>
+          <span class="text-[11px] text-slate-300">Angkat</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- ===============================================================
+         LAYER 6: ENDING & POST-CREDITS OVERLAY (LIQUID GLASS)
+    ================================================================ -->
+    <section id="ending-overlay" class="hidden absolute inset-0 z-50 liquid-glass-dark flex flex-col justify-between p-6 pt-12 pb-8 overflow-y-auto no-scrollbar">
+      <div class="text-center space-y-2">
+        <span id="ending-badge" class="inline-block px-3.5 py-1 rounded-full text-[10px] font-bold uppercase tracking-widest liquid-pill text-sky-200">
+          ENDING TERBUKA
+        </span>
+        <h2 id="ending-title" class="text-2xl font-serif font-semibold text-white">Nama yang Akhirnya Dipanggil</h2>
+        <p id="ending-subtitle" class="text-[11px] font-mono text-slate-400">ABSENSI SELESAI • SMA ARUNIKA</p>
+      </div>
+
+      <div id="ending-content-box" class="liquid-glass rounded-[28px] p-5 space-y-4 my-4"></div>
+
+      <div class="space-y-2.5">
+        <button id="btn-post-credits" onclick="showPostCreditsScene()" class="w-full py-3.5 rounded-2xl bg-rose-600 hover:bg-rose-500 text-white font-bold text-xs shadow-lg transition cursor-pointer">
+          Baca Catatan Terakhir — 23.47 (Post-Credits)
+        </button>
+        <button onclick="closeEndingToChapters()" class="w-full py-3 rounded-2xl liquid-pill text-xs font-semibold text-white transition cursor-pointer">
+          Lihat Daftar Bab & Koleksi Ending
+        </button>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- =================================================================
+       JAVASCRIPT: FULL STORY DATA, WEB AUDIO, NATIVE iOS WHATSAPP & ENGINE
+  ================================================================== -->
+  <script>
+    /* -----------------------------------------------------------------
+       1. WEB AUDIO API: TYPING KEYSTROKES, WA SEND/RECEIVE & BELL
+    ------------------------------------------------------------------ */
+    let audioCtx = null;
+    let audioMuted = false;
+    let ambientTimer = null;
+
+    function initAudio() {
+      if (!audioCtx) {
+        audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      }
+      if (audioCtx.state === 'suspended') audioCtx.resume();
+    }
+
+    function playTone(freq, duration = 0.25, gainVal = 0.05, type = 'sine') {
+      if (audioMuted) return;
+      try {
+        initAudio();
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = type;
+        osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+        gain.gain.setValueAtTime(gainVal, audioCtx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + duration);
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start();
+        osc.stop(audioCtx.currentTime + duration);
+      } catch (e) {}
+    }
+
+    function playKeyTap() {
+      // Crisp soft iOS keyboard tap sound
+      playTone(920 + Math.random() * 180, 0.025, 0.014, 'triangle');
+    }
+
+    function playWaSendPop() {
+      playTone(540, 0.08, 0.04, 'sine');
+      setTimeout(() => playTone(760, 0.11, 0.045, 'sine'), 45);
+    }
+
+    function playWaReceivePop() {
+      playTone(660, 0.1, 0.045, 'sine');
+      setTimeout(() => playTone(520, 0.12, 0.04, 'sine'), 65);
+    }
+
+    function playSchoolBell() {
+      if (audioMuted) return;
+      [0, 950, 1900].forEach(delay => {
+        setTimeout(() => {
+          playTone(587.33, 1.4, 0.07, 'triangle');
+          playTone(880.00, 1.1, 0.03, 'sine');
+        }, delay);
+      });
+    }
+
+    function playKnockSound() {
+      if (audioMuted) return;
+      [0, 380, 760].forEach(delay => {
+        setTimeout(() => playTone(115, 0.14, 0.09, 'triangle'), delay);
+      });
+    }
+
+    function startEerieAmbient() {
+      if (ambientTimer) clearInterval(ambientTimer);
+      const notes = [220.0, 261.63, 329.63, 246.94, 196.0];
+      let idx = 0;
+      ambientTimer = setInterval(() => {
+        if (audioMuted) return;
+        playTone(notes[idx % notes.length], 2.4, 0.012, 'sine');
+        idx++;
+      }, 4500);
+    }
+
+    function toggleAudio() {
+      audioMuted = !audioMuted;
+      document.getElementById('btn-audio-status').textContent = audioMuted ? '🔇' : '🔊';
+      if (!audioMuted) {
+        initAudio();
+        playTone(523.25, 0.15, 0.04);
+      }
+    }
+
+    /* -----------------------------------------------------------------
+       2. COMPLETE LONG-FORM STORY CHAPTERS (PROLOG -> BAB 8)
+    ------------------------------------------------------------------ */
+    const STORY_CHAPTERS = {
+      prolog: {
+        id: "prolog",
+        tag: "PROLOG • PUKUL 23.47",
+        title: "Nama yang Tidak Seharusnya Ada",
+        paragraphs: [
+          "Pukul 23.47.",
+          "Hujan turun begitu deras sampai suara air yang menghantam genting sekolah terdengar seperti ribuan jari yang sedang mengetuk sesuatu.",
+          "Di lantai tiga gedung lama SMA Arunika, seorang siswi berdiri sendirian di depan ruang kelas 12 IPA 2. Seragam putih abu-abunya basah. Rambut panjangnya menutupi sebagian wajah. Kedua tangannya menggenggam sebuah buku tulis berwarna biru yang sudah mengembang karena terkena air.",
+          "Ia mengetuk pintu. Tok. Tok. Tok. Tidak ada jawaban. Ia mencoba memutar gagang pintu. Terkunci.",
+          "Dari balik pintu, terdengar suara seseorang sedang tertawa. Suara anak-anak. Suara guru. Suasana kelas yang ramai seperti jam pelajaran biasa. Padahal, sekolah itu sudah kosong sejak pukul empat sore.",
+          "“Maaf…” Suaranya kecil. “Bu, saya mau ikut pulang.”",
+          "Tiba-tiba, suara tawa dari dalam kelas berhenti. Hening. Kemudian, terdengar suara seorang perempuan tua: “Siapa yang menyuruhmu masuk?”",
+          "Siswi itu menunduk. “Saya cuma mau mengambil tas saya.”",
+          "“Namamu siapa?” — Ia terdiam cukup lama, lalu menjawab dengan suara bergetar: “Alana. Alana Prameswari.”",
+          "Terdengar suara kursi diseret dari dalam kelas. Kreeeek. Kemudian tiga ketukan dari sisi lain pintu. “Anak itu sudah meninggal tiga tahun lalu.”",
+          "Siswi itu mundur satu langkah. Dan untuk pertama kalinya malam itu, ia tersenyum. “Aku tahu, Bu. Makanya saya mau pulang.”",
+          "Pukul 23.59. Sebuah suara bel sekolah berbunyi. Padahal, bel sekolah SMA Arunika sudah rusak selama dua puluh tahun."
+        ]
+      },
+      bab1: {
+        id: "bab1",
+        tag: "BAB 1 • PAGI DI 12 IPA 2",
+        title: "Kursi Kosong di Sudut Kelas",
+        paragraphs: [
+          "Tiga tahun sebelumnya. SMA Arunika dikenal sebagai salah satu sekolah unggulan di kota itu. Namun, ada satu bagian sekolah yang tidak pernah digunakan: Gedung C. Bangunan tiga lantai di belakang aula yang sudah ditutup sejak kebakaran misterius pada tahun 2009.",
+          "Di kantin, Raka Aditya bercerita kepada Dimas Pratama tentang rumor Gedung C: “Kalau lo lihat dia, jangan pernah nanya namanya. Karena kalau dia jawab, besok nama lo yang bakal masuk daftar absensi.”",
+          "Di sebelah mereka, Naya Putri menutup novelnya dengan tatapan dingin. “Jangan bercanda soal gedung C. Karena ada hal yang lebih baik nggak kalian ketahui.”",
+          "Di ruang kelas 12 IPA 2, satu kursi di pojok dekat jendela selalu kosong sejak kelas sepuluh. Hari itu, wali kelas mereka, Bu Ratih, memanggil absensi satu per satu: “Aditya Raka?” — “Hadir, Bu.” — “Dimas Pratama?” — “Hadir.” — “Naya Putri?” — “Hadir.”",
+          "Hingga akhirnya Bu Ratih berhenti. Alisnya mengerut menatap daftar di tangannya, lalu menoleh ke arah kursi kosong di pojok. “Alana Prameswari?”",
+          "Hening. Lalu dari pojok kelas terdengar suara perempuan: “Hadir, Bu.”",
+          "Semua orang membeku. Kursi itu kosong. Namun, di atas mejanya terdapat sebuah buku tulis biru. Basah. Dan terbuka pada halaman pertama. Tertulis satu kalimat dengan tinta hitam: JANGAN PERCAYA SIAPA PUN YANG MASIH BISA MELIHATKU."
+        ]
+      },
+      bab2: {
+        id: "bab2",
+        tag: "BAB 2 • JEJAK DI PAGAR SEKOLAH",
+        title: "Siswi yang Tidak Tercatat",
+        paragraphs: [
+          "Bu Ratih sempat pucat saat Naya menanyakan siapa Alana Prameswari, lalu buru-buru mengalihkan pelajaran. Saat jam istirahat, Raka menghampiri meja kosong itu dan membuka halaman pertama Buku Biru.",
+          "Tulisannya telah berubah menjadi: 'Raka, jangan pulang lewat gerbang belakang.' Belum sempat Raka berpikir jernih, Naya merebut buku biru itu dengan tangan gemetar. “Kalau kalian masih mau hidup normal, jangan pernah membuka buku ini lagi.”",
+          "Sore harinya, Raka mencegat Naya di depan gerbang sekolah. Naya akhirnya mengaku pelan bahwa Alana adalah teman sekelas mereka yang meninggal tiga tahun lalu—bukan karena sakit, melainkan karena semua orang memilih untuk diam.",
+          "Saat Naya pergi, Raka melihat sesuatu di balik pagar sekolah tepat di samping pos satpam. Seorang perempuan berseragam putih abu-abu berdiri diam, melambaikan tangan sambil tersenyum, lalu menggerakkan bibirnya tanpa suara: 'Jangan percaya Naya.'",
+          "Pukul 02.13 dini hari, Raka terbangun. Buku biru milik Alana sudah tergeletak di meja belajarnya. Di halaman paling belakang terdapat gambar tiga orang berdiri di depan Gedung C—Raka, Dimas, dan Naya—dengan sosok perempuan penuh luka di belakang mereka dan tulisan: KALIAN BERTIGA SUDAH PERNAH MEMBUNUHKU."
+        ]
+      },
+      bab3: {
+        id: "bab3",
+        tag: "BAB 3 • PERPUSTAKAAN & GALERI LAMA",
+        title: "Gedung C & Folder November 2023",
+        paragraphs: [
+          "Keesokan paginya, Dimas mengenali sudut gambar di Buku Biru: Gedung C, bertanggal 12 November 2023. Di meja paling belakang perpustakaan, Naya akhirnya menceritakan kebenaran yang terkubur.",
+          "Alana adalah murid pindahan yang pintar menggambar dan selalu membawa kamera kecil. Ia menemukan bukti bahwa salah satu guru di SMA Arunika sering mengunci dan mengintimidasi murid di ruang penyimpanan Gedung C. Semua bukti foto, rekaman suara, dan catatan disimpan Alana di buku birunya.",
+          "Pada malam 12 November 2023, Alana mengajak Raka, Dimas, dan Naya bertemu di Gedung C. Dan malam itu, Alana tidak pernah keluar dari gedung tersebut.",
+          "Malam harinya, Raka memeriksa galeri ponselnya dan menemukan folder tersembunyi bernama NOVEMBER 2023. Di dalamnya ada foto mereka berempat tertawa di kantin dengan caption: 'Terima kasih sudah menjadi rumah kedua buat aku.'",
+          "Di video terakhir berdurasi 00.47, Alana berdiri di depan Gedung C sambil berkata: “Kalau suatu hari kalian lupa sama aku, jangan salahin diri kalian. Tapi kalau aku nggak pulang malam ini… tolong jangan biarkan mereka menghapus namaku.” Tepat setelah video berhenti, muncul notifikasi pesan baru dari Alana Prameswari: 'Raka, akhirnya kamu ingat.'"
+        ]
+      },
+      bab4: {
+        id: "bab4",
+        tag: "BAB 4 • PUKUL 23.47 DI GEDUNG C",
+        title: "Ingatan yang Terhapus",
+        paragraphs: [
+          "Malam Jumat. Raka, Dimas, dan Naya menyelinap masuk ke Gedung C yang gelap dan lembap. Naya menggenggam kalung kecil berbentuk bulan sabit pemberian Alana. Tepat pukul 23.47, bel sekolah berbunyi tiga kali dan sosok Alana muncul di ujung tangga dengan seragam setengah terbakar dan mata hitam seluruhnya.",
+          "Dimas lari panik menuruni tangga, sementara lorong Gedung C berubah panjang dan pintu keluar menghilang. Dari pengeras suara tua terdengar suara Alana: “Raka, kamu janji mau jemput aku.”",
+          "Seketika ingatan Raka jebol. Malam 12 November 2023, mereka berempat terjebak di ruang arsip lantai tiga saat Pak Surya menggedor pintu dengan murka karena Alana hendak membongkar praktik intimidasi di sekolah.",
+          "Pak Surya mendobrak masuk dengan kunci cadangan. Dalam perebutan ponsel, rak besi rapuh terguncang, Alana terdorong jatuh, dan pelipisnya membentur sudut meja hingga berdarah.",
+          "Pak Surya mengancam mereka bertiga agar tutup mulut dan memerintahkan mereka meninggalkan ruangan. Raka, Dimas, dan Naya pergi meninggalkan Alana—padahal saat itu Alana masih bernapas."
+        ]
+      },
+      bab5: {
+        id: "bab5",
+        tag: "BAB 5 • RUANG BAWAH TANAH",
+        title: "Rahasia di Balik Dinding",
+        paragraphs: [
+          "Di koridor Gedung C, Naya memutar rekaman suara lama dari ponselnya yang retak. Suara Alana terdengar lembut: “Nay, kalau suatu hari sesuatu terjadi sama gue, tolong jangan benci Raka dan Dimas. Mereka bukan orang jahat. Mereka cuma takut.”",
+          "Di ruang arsip, Dimas menemukan kotak besi berisi surat-surat korban intimidasi, termasuk satu surat anonim yang mengungkap bahwa tubuh Alana dibawa ke ruang bawah tanah dan Pak Surya membakar semua bukti.",
+          "Di balik lemari tua, pintu kecil menuju ruang bawah tanah terbuka sendiri. Di atas meja bawah tanah tergeletak Buku Biru dengan kalimat terakhir: 'AKU TIDAK INGIN MEMBALAS DENDAM. AKU HANYA INGIN SESEORANG MENGAKUI BAHWA AKU PERNAH ADA.'",
+          "Pak Surya turun menyusul mereka dengan tatapan dingin, namun langkahnya terhenti ketika sosok Alana berdiri di depan pintu dalam wujud aslinya yang rapi dan tersenyum hangat. Dinding di belakang meja runtuh, memperlihatkan tas, sepatu, ponsel, dan gelang persahabatan Alana yang tersembunyi selama tiga tahun."
+        ]
+      },
+      bab6: {
+        id: "bab6",
+        tag: "BAB 6 & 7 • TIGA TAHUN YANG DICURI",
+        title: "Surat Perpisahan & Panggilan 03.17",
+        paragraphs: [
+          "Polisi datang ke SMA Arunika dan membawa Pak Surya. Barang-barang Alana ditemukan, namun anehnya tidak ada satu pun rekaman CCTV atau catatan administrasi lama yang mencantumkan nama Alana Prameswari.",
+          "Tiga hari kemudian di taman sekolah, Naya menunjukkan foto tulisan darah kering di dinding ruang bawah tanah yang ditulis Alana sebelum mengembuskan napas terakhir: 'Jangan menangis. Aku tidak pernah membenci kalian.'",
+          "Sementara itu, Dimas menerima pesan misterius tiap malam: 'Dim, kamu sudah makan?' hingga pesan terakhir: 'Besok aku mau pulang' sebelum riwayat chatnya berubah menjadi KONTAK TIDAK DITEMUKAN.",
+          "Keesokan harinya, Naya meninggalkan amplop putih berisi dua surat perpisahan dari Alana untuk Raka dan Dimas. Malamnya pukul 23.47, ponsel Raka berdering dari nomor tak dikenal selama 03.17 menit. Suara Alana berpamitan: “Aku sudah pulang. Ke tempat yang nggak ada hujannya. Kalau nanti kamu lupa wajahku, jangan sedih. Jangan merasa bersalah.”"
+        ]
+      },
+      bab8: {
+        id: "bab8",
+        tag: "BAB 8 • MALAM TERAKHIR",
+        title: "Bunga Matahari di Kursi Pojok",
+        paragraphs: [
+          "Hari Jumat malam pukul 22.30, di tengah hujan, Raka membawa setangkai bunga matahari dan Dimas membawa sekotak makanan ringan ke ruang kelas lama di lantai tiga Gedung C.",
+          "Alana muncul di dekat jendela dengan senyum hangat. Mereka bertiga tertawa mengenang masa lalu seperti tidak pernah ada tragedi. Naya pun menyusul masuk, memeluk udara dingin tempat Alana berdiri.",
+          "Alana meminta satu hal terakhir: agar besok pagi mereka bertiga datang ke makamnya supaya ia tahu dirinya sudah ditemukan. Tepat pukul 23.47, jam dinding yang rusak kembali bergerak.",
+          "Alana duduk di kursi kosong di pojok kelas, menulis sesuatu di Buku Birunya, lalu tersenyum: “Terima kasih karena sudah mengingatku. Besok, jangan lupa datang. Selamat malam.”",
+          "Tepat pukul 23.59, bel sekolah berbunyi tiga kali. Alana menghilang. Di halaman terakhir Buku Biru hanya tertulis dua kata: ABSENSI SELESAI."
+        ]
+      }
+    };
+
+    /* -----------------------------------------------------------------
+       3. GAME STATE & NATIVE WHATSAPP iOS DATA
+    ------------------------------------------------------------------ */
+    let gameState = {
+      act: 1,
+      courage: 50,
+      empathy: 50,
+      activeApp: null,
+      waScreen: "list", // 'list' or 'chat'
+      waFilter: "all",  // 'all' | 'unread' | 'groups'
+      activeChat: "dimas",
+      isPlayerTyping: false,
+      isContactTyping: false,
+      typingDraftText: "",
+      islandTarget: null,
+      notebookPageIdx: 0,
+      photosUnlocked: false,
+      gedungCStage: 0,
+      callDone: false,
+      unlockedEndings: JSON.parse(localStorage.getItem("absensi_terakhir_endings") || "[]"),
+      badges: {
+        whatsapp: 2,
+        notebook: 1,
+        photos: 0,
+        notes: 0,
+        gedungc: 0,
+        twitter: 1,
+        phone: 0
+      },
+      chats: {
+        dimas: {
+          id: "dimas",
+          name: "Dimas Pratama",
+          sub: "online",
+          isGroup: false,
+          unread: 2,
+          pinned: true,
+          color: "from-sky-500 to-blue-700",
+          initial: "D",
+          datePill: "HARI INI",
+          messages: [
+            { from: "them", text: "Rak, lo tadi denger suara dari kursi pojok belakang kan?!", time: "10:14" },
+            { from: "them", text: "Pas Bu Ratih manggil 'Alana Prameswari', merinding sekelas anjir...", time: "10:15" }
+          ],
+          choices: [
+            {
+              text: "Denger Dim. Di meja pojok itu muncul buku tulis biru basah.",
+              empathy: 10,
+              courage: 10,
+              nextAction: "bab1_dimas_reply"
+            },
+            {
+              text: "Paling cuma halusinasi atau kerjaan anak kelas sebelah.",
+              empathy: 0,
+              courage: 5,
+              nextAction: "bab1_dimas_reply"
+            }
+          ]
+        },
+        naya: {
+          id: "naya",
+          name: "Naya Putri",
+          sub: "terakhir dilihat hari ini pukul 12:30",
+          isGroup: false,
+          unread: 1,
+          pinned: true,
+          color: "from-rose-500 to-purple-700",
+          initial: "N",
+          datePill: "HARI INI",
+          messages: [
+            { from: "them", text: "Raka, jangan buka buku biru itu lagi. Kalau lo masih mau hidup normal, jauhin Gedung C.", time: "12:30" }
+          ],
+          choices: []
+        },
+        grup: {
+          id: "grup",
+          name: "12 IPA 2 · SMA Arunika",
+          sub: "Raka, Dimas, Naya, Bu Ratih, +28 lainnya",
+          isGroup: true,
+          unread: 0,
+          pinned: false,
+          color: "from-amber-500 to-orange-700",
+          initial: "12",
+          datePill: "HARI INI",
+          messages: [
+            { from: "them", sender: "Bima", senderColor: "text-sky-400", text: "Guys tadi Bu Ratih salah baca absen ya? Perasaan dari kelas 10 nggak ada yang namanya Alana.", time: "10:18" },
+            { from: "them", sender: "Siska", senderColor: "text-rose-400", text: "Tapi buku biru basah di pojok belakang itu punya siapa dong??", time: "10:19" }
+          ],
+          choices: []
+        },
+        alana: {
+          id: "alana",
+          name: "Alana Prameswari",
+          sub: "tidak diketahui",
+          isGroup: false,
+          unread: 0,
+          pinned: false,
+          hiddenUntilUnlock: true,
+          color: "from-slate-700 to-slate-900",
+          initial: "A",
+          datePill: "12 NOVEMBER 2023",
+          messages: [],
+          choices: []
+        }
+      }
+    };
+
+    /* -----------------------------------------------------------------
+       4. DYNAMIC ISLAND, RAIN & NAVIGATION HELPERS
+    ------------------------------------------------------------------ */
+    let islandTimeout = null;
+    function showDynamicIsland(text, targetApp = null) {
+      const island = document.getElementById('dynamic-island');
+      const label = document.getElementById('island-text');
+      const dot = document.getElementById('island-dot');
+
+      gameState.islandTarget = targetApp;
+      label.textContent = text;
+      dot.classList.remove('hidden');
+      island.classList.add('px-4', 'border-sky-300/60');
+      playTone(698.46, 0.16, 0.04);
+
+      if (islandTimeout) clearTimeout(islandTimeout);
+      islandTimeout = setTimeout(() => {
+        label.textContent = "";
+        dot.classList.add('hidden');
+        island.classList.remove('px-4', 'border-sky-300/60');
+        gameState.islandTarget = null;
+      }, 5200);
+    }
+
+    function handleIslandClick() {
+      if (gameState.islandTarget) {
+        openApp(gameState.islandTarget);
+      }
+    }
+
+    function createRainDrops() {
+      const container = document.getElementById('rain-container');
+      if (!container) return;
+      container.innerHTML = '';
+      for (let i = 0; i < 24; i++) {
+        const drop = document.createElement('div');
+        drop.className = 'rain-line';
+        drop.style.left = `${Math.random() * 100}%`;
+        drop.style.animationDuration = `${0.7 + Math.random() * 0.7}s`;
+        drop.style.animationDelay = `${Math.random() * 1.5}s`;
+        container.appendChild(drop);
+      }
+    }
+
+    function updateBadges() {
+      const totalWaUnread = Object.values(gameState.chats).reduce((sum, c) => sum + (c.unread || 0), 0);
+      gameState.badges.whatsapp = totalWaUnread;
+
+      Object.keys(gameState.badges).forEach(key => {
+        const el = document.getElementById(`badge-${key}`);
+        if (!el) return;
+        const val = gameState.badges[key];
+        if (val > 0 || val === "!") {
+          el.textContent = val;
+          el.classList.remove('hidden');
+        } else {
+          el.classList.add('hidden');
+        }
+      });
+    }
+
+    function setObjective(babBadge, babTitle, questHint, timeStr = null) {
+      document.getElementById('widget-bab-badge').textContent = babBadge;
+      document.getElementById('widget-bab-title').textContent = babTitle;
+      document.getElementById('widget-quest-hint').textContent = `→ ${questHint}`;
+      if (timeStr) {
+        document.getElementById('status-time').textContent = timeStr;
+      }
+    }
+
+    /* -----------------------------------------------------------------
+       5. INTRO, STORY READER & LOCK SCREEN FLOW
+    ------------------------------------------------------------------ */
+    function startPrologueScene() {
+      initAudio();
+      startEerieAmbient();
+      playKnockSound();
+      document.getElementById('intro-cover').classList.add('hidden');
+      openChapterReader('prolog', () => {
+        closeStoryReader();
+        showLockScreen();
+      });
+    }
+
+    function skipToLockScreen() {
+      initAudio();
+      startEerieAmbient();
+      document.getElementById('intro-cover').classList.add('hidden');
+      showLockScreen();
+    }
+
+    function showLockScreen() {
+      createRainDrops();
+      document.getElementById('lock-screen').classList.remove('hidden');
+    }
+
+    function unlockPhone(directApp) {
+      playTone(587.33, 0.14, 0.04);
+      document.getElementById('lock-screen').classList.add('hidden');
+      document.getElementById('home-screen').classList.remove('hidden');
+      document.getElementById('status-time').textContent = "10:20";
+      updateBadges();
+
+      if (directApp) {
+        openApp(directApp);
+      } else {
+        showDynamicIsland("Bab 1: Balas WhatsApp Dimas dulu", "whatsapp");
+      }
+    }
+
+    function goHome() {
+      if (gameState.isPlayerTyping) return;
+      playTone(440, 0.1, 0.03);
+      gameState.activeApp = null;
+      document.getElementById('app-container').classList.add('hidden');
+      document.getElementById('home-screen').classList.remove('hidden');
+      updateBadges();
+    }
+
+    let readerOnComplete = null;
+    function openChapterReader(chapterKey, onComplete = null) {
+      const ch = STORY_CHAPTERS[chapterKey];
+      if (!ch) return;
+      readerOnComplete = onComplete;
+
+      document.getElementById('reader-act-tag').textContent = ch.tag;
+      document.getElementById('reader-act-title').textContent = ch.title;
+
+      const body = document.getElementById('reader-body');
+      body.innerHTML = ch.paragraphs.map(p => `<p>${p}</p>`).join('');
+
+      const btn = document.getElementById('reader-continue-btn');
+      btn.textContent = onComplete ? "Lanjutkan Investigasi di Ponsel ›" : "Tutup Naskah Bab";
+
+      const area = document.getElementById('reader-scroll-area');
+      area.scrollTop = 0;
+
+      document.getElementById('story-reader-modal').classList.remove('hidden');
+    }
+
+    function closeStoryReader() {
+      document.getElementById('story-reader-modal').classList.add('hidden');
+      if (typeof readerOnComplete === 'function') {
+        const cb = readerOnComplete;
+        readerOnComplete = null;
+        cb();
+      }
+    }
+
+    function openCurrentChapterModal() {
+      const map = {
+        1: 'bab1', 2: 'bab2', 3: 'bab3', 4: 'bab4',
+        5: 'bab5', 6: 'bab6', 7: 'bab6', 8: 'bab8'
+      };
+      openChapterReader(map[gameState.act] || 'bab1');
+    }
+
+    /* -----------------------------------------------------------------
+       6. APP ROUTER
+    ------------------------------------------------------------------ */
+    function openApp(appId) {
+      playTone(523.25, 0.12, 0.04);
+      gameState.activeApp = appId;
+      document.getElementById('home-screen').classList.add('hidden');
+      document.getElementById('app-container').classList.remove('hidden');
+
+      const vp = document.getElementById('app-viewport');
+      const footer = document.getElementById('home-bar-footer');
+      vp.innerHTML = '';
+
+      if (appId === 'whatsapp') {
+        footer.className = "py-2 bg-[#161717] flex justify-center shrink-0";
+        renderWhatsApp(vp);
+      } else {
+        footer.className = "py-2 bg-black/95 flex justify-center shrink-0";
+        if (appId === 'notebook') {
+          gameState.badges.notebook = 0;
+          renderBlueNotebook(vp);
+        } else if (appId === 'photos') {
+          gameState.badges.photos = 0;
+          renderPhotosApp(vp);
+        } else if (appId === 'notes') {
+          gameState.badges.notes = 0;
+          renderNotesAudioApp(vp);
+        } else if (appId === 'gedungc') {
+          gameState.badges.gedungc = 0;
+          renderGedungCApp(vp);
+        } else if (appId === 'twitter') {
+          gameState.badges.twitter = 0;
+          renderTwitterApp(vp);
+        } else if (appId === 'phone') {
+          gameState.badges.phone = 0;
+          renderPhoneHistoryApp(vp);
+        } else if (appId === 'absensi') {
+          renderAbsensiApp(vp);
+        } else if (appId === 'chapters') {
+          renderChaptersEndingsApp(vp);
+        }
+      }
+      updateBadges();
+    }
+
+    /* -----------------------------------------------------------------
+       7. APP 1: AUTHENTIC WHATSAPP iOS (CHAT LIST + ACTIVE CHAT + TYPING)
+    ------------------------------------------------------------------ */
+    function renderWhatsApp(container) {
+      if (gameState.waScreen === "list") {
+        renderWhatsAppChatList(container);
+      } else {
+        renderWhatsAppChatRoom(container);
+      }
+    }
+
+    function renderWhatsAppChatList(container) {
+      const visibleChats = Object.values(gameState.chats).filter(c => {
+        if (c.hiddenUntilUnlock && c.messages.length === 0) return false;
+        if (gameState.waFilter === "unread") return c.unread > 0 || c.choices.length > 0;
+        if (gameState.waFilter === "groups") return c.isGroup;
+        return true;
+      });
+
+      const totalUnread = Object.values(gameState.chats).reduce((s, c) => s + (c.unread || 0), 0);
+
+      container.innerHTML = `
+        <!-- iOS WhatsApp Top Bar -->
+        <div class="bg-[#0b141a]/95 backdrop-blur-xl px-4 pt-2 pb-2 shrink-0">
+          <div class="flex items-center justify-between mb-2">
+            <button onclick="goHome()" class="w-7 h-7 rounded-full bg-white/10 flex items-center justify-center text-white text-sm cursor-pointer">
+              •••
+            </button>
+            <div class="flex items-center gap-3">
+              <span class="w-7 h-7 rounded-full bg-white/10 flex items-center justify-center text-white text-xs">📷</span>
+              <span class="w-7 h-7 rounded-full bg-[#25D366] flex items-center justify-center text-black font-bold text-base leading-none">+</span>
+            </div>
+          </div>
+
+          <h1 class="text-[28px] font-bold tracking-tight text-white leading-tight">Chats</h1>
+
+          <!-- Liquid Glass Search Bar -->
+          <div class="mt-2 px-3 py-1.5 rounded-xl bg-white/10 border border-white/10 flex items-center gap-2 text-xs text-slate-400">
+            <svg class="w-3.5 h-3.5 text-slate-400" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
+            <span>Tanya Meta AI atau Cari</span>
+          </div>
+
+          <!-- Filter Pills -->
+          <div class="flex items-center gap-1.5 mt-2.5">
+            <button onclick="setWaFilter('all')" class="px-3 py-1 rounded-full text-[11px] font-semibold cursor-pointer ${gameState.waFilter === 'all' ? 'bg-[#005c4b] text-[#25D366]' : 'bg-white/10 text-slate-300'}">
+              Semua
+            </button>
+            <button onclick="setWaFilter('unread')" class="px-3 py-1 rounded-full text-[11px] font-semibold cursor-pointer ${gameState.waFilter === 'unread' ? 'bg-[#005c4b] text-[#25D366]' : 'bg-white/10 text-slate-300'}">
+              Belum Dibaca ${totalUnread > 0 ? totalUnread : ''}
+            </button>
+            <button onclick="setWaFilter('groups')" class="px-3 py-1 rounded-full text-[11px] font-semibold cursor-pointer ${gameState.waFilter === 'groups' ? 'bg-[#005c4b] text-[#25D366]' : 'bg-white/10 text-slate-300'}">
+              Grup
+            </button>
+          </div>
+        </div>
+
+        <!-- Chat Rows -->
+        <div class="flex-1 overflow-y-auto bg-[#0b141a] divide-y divide-white/[0.07] no-scrollbar">
+          ${visibleChats.map(c => {
+            const lastMsg = c.messages[c.messages.length - 1];
+            const previewText = lastMsg ? (lastMsg.systemNotice ? lastMsg.text : `${lastMsg.from === 'me' ? '✓✓ ' : ''}${lastMsg.sender ? lastMsg.sender + ': ' : ''}${lastMsg.text}`) : 'Belum ada pesan';
+            const lastTime = lastMsg ? lastMsg.time : '';
+            const hasAction = c.choices.length > 0;
+
+            return `
+              <button onclick="openWaChatRoom('${c.id}')" class="w-full px-4 py-3 flex items-center gap-3 hover:bg-white/[0.04] active:bg-white/[0.08] transition text-left cursor-pointer">
+                <div class="w-12 h-12 rounded-full bg-gradient-to-tr ${c.color} flex items-center justify-center text-base font-bold text-white shrink-0 shadow">
+                  ${c.initial}
+                </div>
+                <div class="flex-1 min-w-0">
+                  <div class="flex items-center justify-between">
+                    <span class="text-[14px] font-semibold text-white truncate">${c.name}</span>
+                    <span class="text-[11px] ${c.unread > 0 || hasAction ? 'text-[#25D366] font-semibold' : 'text-[#8696a0]'} shrink-0 ml-2">${lastTime}</span>
+                  </div>
+                  <div class="flex items-center justify-between gap-2 mt-0.5">
+                    <p class="text-[12.5px] text-[#8696a0] truncate">${previewText}</p>
+                    ${(c.unread > 0 || hasAction) ? `
+                      <span class="min-w-[19px] h-[19px] px-1.5 rounded-full bg-[#25D366] text-black text-[11px] font-bold flex items-center justify-center shrink-0">
+                        ${c.unread > 0 ? c.unread : '1'}
+                      </span>
+                    ` : ''}
+                  </div>
+                </div>
+              </button>
+            `;
+          }).join('')}
+        </div>
+
+        <!-- Authentic iOS WhatsApp Bottom Tab Bar -->
+        <div class="bg-[#161717]/95 backdrop-blur-xl border-t border-white/10 px-3 pt-1.5 pb-1 flex items-center justify-around text-[10px] text-[#8696a0] shrink-0">
+          <div class="flex flex-col items-center gap-0.5 opacity-70">
+            <span class="text-base leading-none">⭕</span>
+            <span>Pembaruan</span>
+          </div>
+          <div onclick="openApp('phone')" class="flex flex-col items-center gap-0.5 opacity-75 cursor-pointer">
+            <span class="text-base leading-none">📞</span>
+            <span>Panggilan</span>
+          </div>
+          <div class="flex flex-col items-center gap-0.5 opacity-70">
+            <span class="text-base leading-none">👥</span>
+            <span>Komunitas</span>
+          </div>
+          <div class="flex flex-col items-center gap-0.5 text-white font-semibold relative">
+            <span class="text-base leading-none">💬</span>
+            ${totalUnread > 0 ? `<span class="absolute -top-1 -right-2 px-1 rounded-full bg-[#25D366] text-black text-[9px] font-bold">${totalUnread}</span>` : ''}
+            <span>Chat</span>
+          </div>
+          <div onclick="goHome()" class="flex flex-col items-center gap-0.5 opacity-75 cursor-pointer">
+            <span class="text-base leading-none">⚙️</span>
+            <span>Pengaturan</span>
+          </div>
+        </div>
+      `;
+    }
+
+    function setWaFilter(filter) {
+      gameState.waFilter = filter;
+      renderWhatsAppChatList(document.getElementById('app-viewport'));
+    }
+
+    function openWaChatRoom(chatId) {
+      playTone(580, 0.08, 0.03);
+      gameState.activeChat = chatId;
+      gameState.waScreen = "chat";
+      gameState.chats[chatId].unread = 0;
+      updateBadges();
+      renderWhatsAppChatRoom(document.getElementById('app-viewport'));
+    }
+
+    function backToWaList() {
+      if (gameState.isPlayerTyping) return;
+      playTone(460, 0.08, 0.03);
+      gameState.waScreen = "list";
+      renderWhatsAppChatList(document.getElementById('app-viewport'));
+    }
+
+    function renderWhatsAppChatRoom(container) {
+      const chat = gameState.chats[gameState.activeChat];
+      const otherUnread = Object.values(gameState.chats).reduce((s, c) => s + (c.unread || 0), 0);
+
+      container.innerHTML = `
+        <!-- Native iOS WhatsApp Navigation Header -->
+        <div class="bg-[#161717]/95 backdrop-blur-xl px-2.5 py-2 border-b border-white/10 flex items-center justify-between shrink-0">
+          <div class="flex items-center gap-1.5 min-w-0">
+            <button onclick="backToWaList()" class="flex items-center text-[#53bdeb] font-medium text-sm pr-1 cursor-pointer">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/></svg>
+              ${otherUnread > 0 ? `<span class="text-xs font-semibold">${otherUnread}</span>` : ''}
+            </button>
+
+            <div class="w-9 h-9 rounded-full bg-gradient-to-tr ${chat.color} flex items-center justify-center text-xs font-bold text-white shrink-0">
+              ${chat.initial}
+            </div>
+
+            <div class="min-w-0 ml-1">
+              <h3 class="text-[13.5px] font-semibold text-white truncate leading-tight">${chat.name}</h3>
+              <p id="wa-substatus" class="text-[10.5px] truncate leading-tight ${gameState.isContactTyping ? 'text-[#25D366] font-semibold' : 'text-[#8696a0]'}">
+                ${gameState.isContactTyping ? 'mengetik...' : chat.sub}
+              </p>
+            </div>
+          </div>
+
+          <!-- iOS Video & Voice Call Icons -->
+          <div class="flex items-center gap-3.5 pr-1.5 text-[#53bdeb] shrink-0">
+            <svg class="w-5 h-5 opacity-85" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 10l4.553-2.276A1 1 0 0121 8.618v6.764a1 1 0 01-1.447.894L15 14M5 18h8a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z"/></svg>
+            <svg class="w-4 h-4 opacity-85" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/></svg>
+          </div>
+        </div>
+
+        <!-- WhatsApp Doodle Wallpaper & Message Feed -->
+        <div id="wa-feed" class="flex-1 overflow-y-auto px-3.5 py-3 space-y-1.5 wa-ios-wallpaper no-scrollbar">
+          <!-- Date System Pill -->
+          <div class="flex justify-center my-1.5">
+            <span class="px-2.5 py-0.5 rounded-lg bg-[#182229]/90 border border-white/10 text-[10px] font-semibold tracking-wide text-[#8696a0] uppercase shadow">
+              ${chat.datePill || 'HARI INI'}
+            </span>
+          </div>
+
+          <!-- End-to-End Encryption Notice -->
+          <div class="mx-auto max-w-[88%] px-3 py-1.5 rounded-xl bg-[#182229]/85 text-center text-[10px] text-[#ffd279]/90 leading-snug mb-2">
+            🔒 Pesan dan panggilan terenkripsi secara end-to-end. Tidak seorang pun di luar chat ini yang dapat membacanya.
+          </div>
+
+          ${chat.messages.map((m, idx) => {
+            if (m.systemNotice) {
+              return `
+                <div class="my-2.5 px-3 py-2 rounded-xl bg-rose-950/75 border border-rose-500/40 text-center text-[10.5px] font-mono text-rose-200 shadow">
+                  ${m.text}
+                </div>
+              `;
+            }
+            const isMe = m.from === 'me';
+            const prev = chat.messages[idx - 1];
+            const hasTail = !prev || prev.from !== m.from || prev.systemNotice;
+
+            return `
+              <div class="flex flex-col ${isMe ? 'items-end' : 'items-start'} ${hasTail ? 'mt-2' : 'mt-0.5'} animate-pop">
+                <div class="max-w-[82%] px-3 py-1.5 rounded-[16px] text-[13px] leading-[1.42] shadow-sm ${isMe ? 'wa-bubble-out rounded-tr-[4px]' : 'wa-bubble-in rounded-tl-[4px]'} ${hasTail ? 'has-tail' : ''}">
+                  ${m.sender ? `<span class="block text-[11px] font-semibold ${m.senderColor || 'text-amber-300'} mb-0.5">${m.sender}</span>` : ''}
+                  <span>${m.text}</span>
+                  <span class="inline-flex items-center gap-1 float-right ml-2 mt-1.5 text-[10px] text-white/60 leading-none">
+                    ${m.time}
+                    ${isMe ? `
+                      <svg class="w-3.5 h-3.5 ${m.read === false ? 'text-white/50' : 'text-[#53bdeb]'}" viewBox="0 0 16 11" fill="none">
+                        <path d="M11.071 0.653L4.5 7.224L1.929 4.653L0.515 6.067L4.5 10.052L12.485 2.067L11.071 0.653Z" fill="currentColor"/>
+                        <path d="M15.071 0.653L8.5 7.224L7.793 6.517L6.379 7.931L8.5 10.052L16.485 2.067L15.071 0.653Z" fill="currentColor"/>
+                      </svg>
+                    ` : ''}
+                  </span>
+                </div>
+              </div>
+            `;
+          }).join('')}
+
+          <!-- Contact Live 3-Dot Typing Bubble -->
+          ${gameState.isContactTyping ? `
+            <div class="flex items-start mt-2 animate-pop">
+              <div class="px-3.5 py-2.5 rounded-[16px] rounded-tl-[4px] wa-bubble-in has-tail flex items-center gap-1.5">
+                <span class="wa-typing-dot"></span>
+                <span class="wa-typing-dot"></span>
+                <span class="wa-typing-dot"></span>
+              </div>
+            </div>
+          ` : ''}
+        </div>
+
+        <!-- Dialogue Choices Drawer (Liquid Glass) -->
+        ${chat.choices.length > 0 && !gameState.isPlayerTyping && !gameState.isContactTyping ? `
+          <div class="bg-[#121920]/95 backdrop-blur-xl px-3 pt-2.5 pb-2 border-t border-white/10 space-y-1.5 shrink-0">
+            <p class="text-[10px] font-semibold uppercase tracking-wider text-sky-300 px-1">Pilih Balasan Raka:</p>
+            ${chat.choices.map((c, i) => `
+              <button onclick="startPlayerTypingChoice(${i})" class="w-full text-left px-3.5 py-2.5 rounded-2xl liquid-pill text-[12.5px] text-white font-medium leading-snug cursor-pointer">
+                ${c.text}
+              </button>
+            `).join('')}
+          </div>
+        ` : ''}
+
+        <!-- Native iOS WhatsApp Bottom Input Bar (Where Player Typing Animates!) -->
+        <div class="bg-[#161717] px-2.5 py-2 border-t border-white/10 flex items-center gap-2 shrink-0">
+          <!-- Plus Attachment Icon -->
+          <span class="text-[#53bdeb] text-xl font-light px-1 leading-none">+</span>
+
+          <!-- Rounded Input Box -->
+          <div class="flex-1 min-h-[34px] max-h-20 overflow-y-auto px-3.5 py-1.5 rounded-full bg-[#242626] border border-white/10 flex items-center justify-between text-[13px]">
+            ${gameState.isPlayerTyping ? `
+              <span class="text-white leading-snug">${gameState.typingDraftText}<span class="typing-cursor"></span></span>
+            ` : `
+              <span class="text-[#8696a0]">Ketik pesan...</span>
+            `}
+            <span class="text-base ml-1 opacity-75 shrink-0">😊</span>
+          </div>
+
+          <!-- Send Arrow Button (Lights Up Blue When Typing) or Camera/Mic -->
+          ${gameState.isPlayerTyping ? `
+            <div id="wa-send-btn" class="w-8 h-8 rounded-full bg-[#25D366] flex items-center justify-center text-black shadow transition-transform scale-105 shrink-0">
+              <svg class="w-4 h-4 translate-x-[1px]" fill="currentColor" viewBox="0 0 24 24"><path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z"/></svg>
+            </div>
+          ` : `
+            <div class="flex items-center gap-2.5 text-[#53bdeb] pr-1 shrink-0">
+              <svg class="w-5 h-5 opacity-85" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z"/><circle cx="12" cy="13" r="3"/></svg>
+              <svg class="w-5 h-5 opacity-85" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 1a3 3 0 00-3 3v8a3 3 0 006 0V4a3 3 0 00-3-3z"/><path stroke-linecap="round" stroke-linejoin="round" d="M19 10v2a7 7 0 01-14 0v-2M12 19v4M8 23h8"/></svg>
+            </div>
+          `}
+        </div>
+      `;
+
+      const feed = document.getElementById('wa-feed');
+      if (feed) feed.scrollTop = feed.scrollHeight;
+    }
+
+    /* -----------------------------------------------------------------
+       CHARACTER-BY-CHARACTER TYPING ANIMATION IN WHATSAPP INPUT BAR
+    ------------------------------------------------------------------ */
+    function startPlayerTypingChoice(idx) {
+      if (gameState.isPlayerTyping || gameState.isContactTyping) return;
+      const chat = gameState.chats[gameState.activeChat];
+      const choice = chat.choices[idx];
+      if (!choice) return;
+
+      gameState.isPlayerTyping = true;
+      gameState.typingDraftText = "";
+      gameState.empathy += choice.empathy || 0;
+      gameState.courage += choice.courage || 0;
+
+      const fullText = choice.text;
+      let charIdx = 0;
+
+      renderWhatsAppChatRoom(document.getElementById('app-viewport'));
+
+      const typeInterval = setInterval(() => {
+        if (charIdx < fullText.length) {
+          gameState.typingDraftText += fullText[charIdx];
+          charIdx++;
+          if (charIdx % 2 === 0) playKeyTap();
+
+          if (gameState.activeApp === 'whatsapp' && gameState.waScreen === 'chat') {
+            renderWhatsAppChatRoom(document.getElementById('app-viewport'));
+          }
+        } else {
+          clearInterval(typeInterval);
+
+          // Brief pause after finishing typing before tapping Send
+          setTimeout(() => {
+            playWaSendPop();
+            const nowTime = document.getElementById('status-time').textContent;
+
+            chat.messages.push({
+              from: "me",
+              text: fullText,
+              time: nowTime,
+              read: false
+            });
+            chat.choices = [];
+            gameState.isPlayerTyping = false;
+            gameState.typingDraftText = "";
+
+            // Mark message as read (blue double ticks) + show contact 'mengetik...'
+            setTimeout(() => {
+              const lastSent = chat.messages[chat.messages.length - 1];
+              if (lastSent && lastSent.from === 'me') lastSent.read = true;
+              gameState.isContactTyping = true;
+              if (gameState.activeApp === 'whatsapp' && gameState.waScreen === 'chat') {
+                renderWhatsAppChatRoom(document.getElementById('app-viewport'));
+              }
+            }, 420);
+
+            // Deliver contact reply after typing bubble animation
+            setTimeout(() => {
+              gameState.isContactTyping = false;
+              playWaReceivePop();
+              handleWaStoryBranch(choice.nextAction);
+            }, 1750);
+
+            if (gameState.activeApp === 'whatsapp' && gameState.waScreen === 'chat') {
+              renderWhatsAppChatRoom(document.getElementById('app-viewport'));
+            }
+          }, 340);
+        }
+      }, 28);
+    }
+
+    function handleWaStoryBranch(action) {
+      if (action === "bab1_dimas_reply") {
+        gameState.chats.dimas.messages.push({
+          from: "them",
+          text: "Anjir seriusan?! Coba lo buka Buku Biru itu sekarang Rak, tulisannya berubah-ubah sendiri!",
+          time: "10:21"
+        });
+        gameState.badges.notebook = 1;
+        setObjective("BAB 1", "Buku Tulis Biru", "Buka aplikasi Buku Biru di Home Screen");
+        showDynamicIsland("Buku Biru berubah halaman! Buka sekarang", "notebook");
+      } else if (action === "bab2_naya_confess") {
+        gameState.chats.naya.messages.push({
+          from: "them",
+          text: "Oke... ketemu gue di meja paling belakang perpustakaan sekarang. Bawa buku biru itu.",
+          time: "15:40"
+        });
+        gameState.chats.naya.sub = "online";
+        gameState.act = 3;
+        setObjective("BAB 3", "Gedung C & November 2023", "Baca kisah Naya & buka Photos (PIN 1211)", "16:15");
+        openChapterReader('bab3', () => {
+          gameState.badges.photos = 1;
+          showDynamicIsland("Cek folder NOVEMBER 2023 di Photos (PIN: 1211)", "photos");
+        });
+      } else if (action === "bab3_alana_reply") {
+        gameState.chats.alana.messages.push({
+          from: "them",
+          text: "Malam Jumat ini pukul 23.47. Datang ke Gedung C sebelum semuanya terlambat.",
+          time: "21:14"
+        });
+        gameState.act = 4;
+        gameState.badges.gedungc = "!";
+        setObjective("BAB 4", "Pukul 23.47 di Gedung C", "Masuk ke aplikasi Gedung C", "23:45");
+        showDynamicIsland("Pukul 23.47! Masuk ke Gedung C sekarang", "gedungc");
+      } else if (action === "bab6_dimas_vanish") {
+        gameState.chats.dimas.messages.push({
+          from: "them",
+          text: "Rak... barusan nomor Alana nge-chat gue: 'Dim, kamu sudah makan? Besok aku mau pulang.'",
+          time: "22:10"
+        });
+        gameState.chats.dimas.messages.push({
+          from: "them",
+          text: "Pas gue buka lagi chat-nya langsung hilang dan tulisannya KONTAK TIDAK DITEMUKAN 😭",
+          time: "22:11"
+        });
+        gameState.chats.alana.messages.push({
+          systemNotice: true,
+          text: "KONTAK TIDAK DITEMUKAN • RIWAYAT PESAN TELAH MENGHILANG"
+        });
+        gameState.badges.notes = 1;
+        setObjective("BAB 7", "Tiga Tahun yang Dicuri", "Baca Surat Perpisahan Alana di Surat & Suara", "23:40");
+        showDynamicIsland("Naya meninggalkan amplop surat di Surat & Suara", "notes");
+      }
+
+      if (gameState.activeApp === 'whatsapp') {
+        renderWhatsApp(document.getElementById('app-viewport'));
+      }
+    }
+
+    /* -----------------------------------------------------------------
+       8. APP 2: BUKU BIRU (LIQUID GLASS + WET NOTEBOOK PAPER)
+    ------------------------------------------------------------------ */
+    const BLUE_BOOK_PAGES = [
+      {
+        chapter: "Halaman 1 • Pagi di Kelas 12 IPA 2",
+        date: "Kamis • 10:05 WIB",
+        inkText: "JANGAN PERCAYA SIAPA PUN YANG MASIH BISA MELIHATKU.",
+        subNote: "Sampul buku tulis biru ini kusam, basah, dan mengembang seolah sudah terendam hujan bertahun-tahun.",
+        unlockAct: 1
+      },
+      {
+        chapter: "Halaman 2 • Jam Istirahat",
+        date: "Kamis • 12:15 WIB",
+        inkText: "Raka, jangan pulang lewat gerbang belakang.",
+        subNote: "Tulisan di halaman pertama tiba-tiba lenyap dan berganti memanggil namamu secara langsung.",
+        unlockAct: 2
+      },
+      {
+        chapter: "Halaman Belakang • Pukul 02.13 Dini Hari",
+        date: "12 November 2023",
+        inkText: "BESOK, JANGAN BIARKAN NAYA SENDIRIAN DI KELAS.\n\nKALIAN BERTIGA SUDAH PERNAH MEMBUNUHKU.",
+        subNote: "Terdapat sketsa pensil tiga siswa berdiri di depan Gedung C: Raka, Dimas, dan Naya—dengan siswi berwajah penuh luka berdiri tepat di belakang mereka.",
+        unlockAct: 2
+      },
+      {
+        chapter: "Halaman Ruang Bawah Tanah",
+        date: "Malam Jumat • 23:55 WIB",
+        inkText: "AKU TIDAK INGIN MEMBALAS DENDAM. AKU HANYA INGIN SESEORANG MENGAKUI BAHWA AKU PERNAH ADA.",
+        subNote: "Ditemukan di atas meja ruang bawah tanah Gedung C di hadapan Pak Surya.",
+        unlockAct: 5
+      },
+      {
+        chapter: "Halaman Terakhir • Malam Terakhir",
+        date: "Jumat • 23:59 WIB",
+        inkText: "ABSENSI SELESAI.",
+        subNote: "Ditulis Alana tepat sebelum bel sekolah berbunyi tiga kali dan sosoknya menghilang dari kursi pojok kelas.",
+        unlockAct: 8
+      }
+    ];
+
+    function renderBlueNotebook(container) {
+      const visiblePages = BLUE_BOOK_PAGES.filter(p => p.unlockAct <= Math.max(2, gameState.act));
+      if (gameState.notebookPageIdx >= visiblePages.length) {
+        gameState.notebookPageIdx = visiblePages.length - 1;
+      }
+      const page = visiblePages[gameState.notebookPageIdx];
+
+      container.innerHTML = `
+        <div class="liquid-glass-dark px-4 py-3 border-b border-sky-400/20 flex items-center justify-between shrink-0">
+          <button onclick="goHome()" class="text-sky-300 text-xs font-semibold cursor-pointer">‹ Home</button>
+          <span class="text-xs font-serif font-bold text-sky-100">Buku Tulis Biru (Basah)</span>
+          <span class="text-[10px] font-mono text-slate-300">${gameState.notebookPageIdx + 1}/${visiblePages.length}</span>
+        </div>
+
+        <div class="flex-1 overflow-y-auto p-4 flex flex-col justify-between bg-[#060b14] no-scrollbar">
+          <div class="blue-notebook-page rounded-[28px] p-5 flex-1 flex flex-col justify-between space-y-4">
+            <div class="flex items-center justify-between border-b border-sky-400/20 pb-2 text-[10px] font-mono text-sky-300">
+              <span>${page.chapter}</span>
+              <span>${page.date}</span>
+            </div>
+
+            <div class="my-auto py-4">
+              <p class="font-serif text-base sm:text-lg text-sky-100 font-semibold leading-relaxed whitespace-pre-line ink-appear">
+                "${page.inkText}"
+              </p>
+            </div>
+
+            <p class="text-[11px] text-slate-300/90 italic border-t border-sky-400/15 pt-3 leading-relaxed">
+              ${page.subNote}
+            </p>
+          </div>
+
+          <div class="pt-3 space-y-2.5">
+            <div class="flex gap-2">
+              <button onclick="changeNotebookPage(-1)" ${gameState.notebookPageIdx === 0 ? 'disabled' : ''} class="flex-1 py-2.5 rounded-2xl liquid-pill disabled:opacity-30 text-xs font-semibold text-white cursor-pointer">
+                ‹ Halaman Sebelumnya
+              </button>
+              <button onclick="changeNotebookPage(1)" ${gameState.notebookPageIdx >= visiblePages.length - 1 ? 'disabled' : ''} class="flex-1 py-2.5 rounded-2xl liquid-pill disabled:opacity-30 text-xs font-semibold text-white cursor-pointer">
+                Halaman Berikutnya ›
+              </button>
+            </div>
+
+            ${gameState.act < 3 ? `
+              <button onclick="triggerBab2FromNotebook()" class="w-full py-3.5 rounded-2xl bg-sky-400 hover:bg-sky-300 text-slate-950 font-bold text-xs shadow-lg transition cursor-pointer">
+                Temui Naya di Gerbang Sekolah (Lanjut Bab 2) ›
+              </button>
+            ` : ''}
+          </div>
+        </div>
+      `;
+    }
+
+    function changeNotebookPage(delta) {
+      playTone(480, 0.08, 0.03);
+      gameState.notebookPageIdx = Math.max(0, gameState.notebookPageIdx + delta);
+      renderBlueNotebook(document.getElementById('app-viewport'));
+    }
+
+    function triggerBab2FromNotebook() {
+      gameState.act = 2;
+      openChapterReader('bab2', () => {
+        gameState.activeChat = "naya";
+        gameState.waScreen = "chat";
+        gameState.chats.naya.unread = 0;
+        gameState.chats.naya.choices = [
+          {
+            text: "Nay, gue lihat Alana di balik pagar sekolah. Dia bilang jangan percaya lo. Jelasin semuanya!",
+            empathy: 10,
+            courage: 15,
+            nextAction: "bab2_naya_confess"
+          },
+          {
+            text: "Gue nemu tanggal 12 November 2023 di buku biru ini. Apa yang terjadi malam itu?",
+            empathy: 15,
+            courage: 10,
+            nextAction: "bab2_naya_confess"
+          }
+        ];
+        setObjective("BAB 2", "Siswi yang Tidak Tercatat", "Tanya Naya di WhatsApp");
+        openApp('whatsapp');
+      });
+    }
+
+    /* -----------------------------------------------------------------
+       9. APP 3: PHOTOS (HIDDEN FOLDER "NOVEMBER 2023" PIN 1211)
+    ------------------------------------------------------------------ */
+    function renderPhotosApp(container) {
+      container.innerHTML = `
+        <div class="liquid-glass-dark px-4 py-3 border-b border-white/15 flex items-center justify-between shrink-0">
+          <button onclick="goHome()" class="text-sky-300 text-xs font-semibold cursor-pointer">‹ Home</button>
+          <span class="text-xs font-bold text-white">Photos</span>
+          <span class="text-[10px] text-slate-300">Galeri Raka</span>
+        </div>
+
+        <div class="flex-1 overflow-y-auto p-3.5 space-y-3 bg-[#060911] no-scrollbar">
+          <div class="grid grid-cols-2 gap-2.5">
+            <div class="aspect-square rounded-[22px] liquid-glass p-3 flex flex-col justify-between">
+              <span class="text-[9px] text-slate-300">Hari Ini • 09:40</span>
+              <p class="text-[11px] font-serif italic text-white">Meja pojok kosong kelas 12 IPA 2 di samping jendela.</p>
+            </div>
+            <div class="aspect-square rounded-[22px] liquid-glass p-3 flex flex-col justify-between">
+              <span class="text-[9px] text-slate-300">Hari Ini • 12:10</span>
+              <p class="text-[11px] font-serif italic text-white">Sampul Buku Biru basah yang tidak bisa dikeringkan.</p>
+            </div>
+          </div>
+
+          ${gameState.photosUnlocked ? `
+            <div class="rounded-[28px] liquid-glass p-4 space-y-3 animate-pop">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-bold text-sky-200">🔓 Folder: NOVEMBER 2023</span>
+                <span class="text-[10px] font-mono text-slate-300">34 Item Dipulihkan</span>
+              </div>
+
+              <div class="p-3.5 rounded-2xl bg-black/50 border border-white/15 space-y-1.5">
+                <p class="text-[10px] font-mono text-amber-300">IMG_20231108.JPG • KANTIN ARUNIKA</p>
+                <p class="text-xs text-slate-100 leading-relaxed">
+                  Foto Raka, Dimas, Naya, dan seorang siswi berambut panjang tersenyum lebar sambil merangkul bahu Raka.
+                </p>
+                <p class="text-[11px] font-serif italic text-sky-200">
+                  Caption: "Terima kasih sudah menjadi rumah kedua buat aku. — Alana"
+                </p>
+              </div>
+
+              <div class="p-3.5 rounded-2xl bg-rose-950/35 border border-rose-400/30 space-y-1.5">
+                <div class="flex justify-between text-[10px] font-mono text-rose-300">
+                  <span>VID_20231112.MP4 • DEPAN GEDUNG C</span>
+                  <span>DURASI 00:47</span>
+                </div>
+                <p class="font-serif text-xs text-slate-100 leading-relaxed">
+                  “Kalau suatu hari kalian lupa sama aku, jangan salahin diri kalian. Tapi kalau aku nggak pulang malam ini… tolong jangan biarkan mereka menghapus namaku.”
+                </p>
+              </div>
+
+              ${gameState.act >= 6 ? `
+                <div class="p-3.5 rounded-2xl bg-red-950/45 border border-red-400/40 space-y-1">
+                  <p class="text-[10px] font-mono text-red-300">EVIDENCE_BASEMENT.JPG • DINDING BAWAH TANAH</p>
+                  <p class="font-serif italic text-xs text-white">
+                    Tulisan darah kering di dinding: "Jangan menangis. Aku tidak pernah membenci kalian."
+                  </p>
+                </div>
+              ` : ''}
+
+              ${gameState.act === 3 ? `
+                <button onclick="unlockAlanaChatFromPhotos()" class="w-full py-3 rounded-2xl bg-[#25D366] hover:bg-emerald-400 text-black font-bold text-xs shadow-lg transition cursor-pointer">
+                  Cek Pesan Baru dari Alana di WhatsApp ›
+                </button>
+              ` : ''}
+            </div>
+          ` : `
+            <div class="rounded-[28px] liquid-glass p-5 text-center space-y-3">
+              <div class="w-11 h-11 rounded-full liquid-pill text-sky-200 flex items-center justify-center mx-auto text-base">🔒</div>
+              <div>
+                <h4 class="text-xs font-bold text-white">Folder Tersembunyi: NOVEMBER 2023</h4>
+                <p class="text-[11px] text-slate-300 mt-1">Masukkan 4-digit tanggal kejadian (12 November → <span class="text-sky-300 font-mono font-bold">1211</span>)</p>
+              </div>
+              <div class="flex justify-center gap-2">
+                <input id="photo-pin-input" type="password" maxlength="4" inputmode="numeric" placeholder="1211" class="w-28 text-center tracking-[0.35em] px-3 py-2 rounded-2xl bg-black/60 border border-white/25 text-white text-sm font-bold focus:outline-none focus:border-sky-300" />
+                <button onclick="verifyPhotoPin()" class="px-4 py-2 rounded-2xl bg-sky-400 text-slate-950 text-xs font-bold cursor-pointer">Buka</button>
+              </div>
+              <p id="photo-pin-err" class="text-[11px] text-rose-300 hidden">PIN salah! Gunakan tanggal 12 November (1211).</p>
+            </div>
+          `}
+        </div>
+      `;
+    }
+
+    function verifyPhotoPin() {
+      const val = document.getElementById('photo-pin-input').value.trim();
+      if (val === "1211") {
+        playTone(784, 0.2, 0.05);
+        gameState.photosUnlocked = true;
+        renderPhotosApp(document.getElementById('app-viewport'));
+      } else {
+        playTone(200, 0.2, 0.05, 'sawtooth');
+        document.getElementById('photo-pin-err').classList.remove('hidden');
+      }
+    }
+
+    function unlockAlanaChatFromPhotos() {
+      gameState.chats.alana.hiddenUntilUnlock = false;
+      gameState.chats.alana.messages = [
+        { from: "them", text: "Raka, akhirnya kamu ingat.", time: "21:12" }
+      ];
+      gameState.chats.alana.choices = [
+        {
+          text: "Alana... maafin gue. Gue ingat tanggal 12 November sekarang.",
+          empathy: 20,
+          courage: 15,
+          nextAction: "bab3_alana_reply"
+        },
+        {
+          text: "Apa yang harus kami lakuin supaya lo tenang, Lan?",
+          empathy: 15,
+          courage: 20,
+          nextAction: "bab3_alana_reply"
+        }
+      ];
+      gameState.activeChat = "alana";
+      gameState.waScreen = "chat";
+      openApp('whatsapp');
+    }
+
+    /* -----------------------------------------------------------------
+       10. APP 4: GEDUNG C (LIQUID GLASS EXPLORATION & FLASHBACK)
+    ------------------------------------------------------------------ */
+    function renderGedungCApp(container) {
+      if (gameState.act < 4) {
+        container.innerHTML = `
+          <div class="liquid-glass-dark px-4 py-3 border-b border-white/15 flex items-center justify-between">
+            <button onclick="goHome()" class="text-rose-300 text-xs font-semibold cursor-pointer">‹ Home</button>
+            <span class="text-xs font-bold text-white">Gedung C • Terkunci</span>
+            <span class="w-8"></span>
+          </div>
+          <div class="flex-1 flex flex-col items-center justify-center p-6 text-center space-y-3 bg-[#06080e]">
+            <div class="w-14 h-14 rounded-full liquid-glass flex items-center justify-center text-2xl">🔒</div>
+            <h3 class="text-sm font-bold text-white">Bangunan Ditutup Sejak 2009</h3>
+            <p class="text-xs text-slate-300 leading-relaxed">
+              Selesaikan petunjuk di WhatsApp, Buku Biru, dan folder Photos NOVEMBER 2023 sebelum kembali ke Gedung C pada pukul 23.47.
+            </p>
+          </div>
+        `;
+        return;
+      }
+
+      const stage = gameState.gedungCStage;
+      container.innerHTML = `
+        <div class="liquid-glass-dark px-4 py-3 border-b border-rose-500/25 flex items-center justify-between shrink-0">
+          <button onclick="goHome()" class="text-rose-300 text-xs font-semibold cursor-pointer">‹ Home</button>
+          <span class="text-xs font-mono font-bold text-rose-300">GEDUNG C • 23:47 WIB</span>
+          <span class="text-[10px] text-slate-300">Lantai 3</span>
+        </div>
+
+        <div class="flex-1 overflow-y-auto p-4 space-y-3.5 bg-[#05060b] corridor-flicker no-scrollbar">
+          <div class="rounded-[24px] liquid-glass p-4 space-y-2.5">
+            <div class="flex justify-between text-[10px] font-mono text-rose-300">
+              <span>KORIDOR LANTAI 3</span>
+              <span>BEL BERBUNYI 3X</span>
+            </div>
+            <p class="font-serif text-xs sm:text-sm text-slate-100 leading-relaxed">
+              Di ujung tangga berdiri siswi berseragam terbakar dengan mata hitam seluruhnya. Dimas lari ketakutan, sementara suara dari pengeras suara tua memanggil: <em class="text-sky-200">"Raka, kamu janji mau jemput aku."</em>
+            </p>
+            ${stage === 0 ? `
+              <button onclick="advanceGedungC(1)" class="w-full py-2.5 rounded-2xl bg-rose-600 hover:bg-rose-500 text-white text-xs font-bold shadow cursor-pointer">
+                Hadapi Ingatan 12 November 2023 (Flashback) ›
+              </button>
+            ` : `<span class="inline-block text-[10px] text-emerald-300 font-semibold">✓ Flashback 12 November 2023 Terungkap</span>`}
+          </div>
+
+          ${stage >= 1 ? `
+            <div class="rounded-[24px] liquid-glass p-4 space-y-2.5 animate-pop">
+              <span class="text-[10px] font-mono text-amber-300">FLASHBACK • 12 NOVEMBER 2023</span>
+              <p class="font-serif text-xs text-slate-100 leading-relaxed">
+                Pak Surya mendobrak pintu ruang arsip dengan kunci cadangan. Rak besi terguncang, Alana terdorong jatuh, dan pelipisnya membentur sudut meja. Di bawah ancaman Pak Surya, kalian bertiga pergi meninggalkan Alana—padahal ia masih bernapas.
+              </p>
+              ${stage === 1 ? `
+                <button onclick="advanceGedungC(2)" class="w-full py-2.5 rounded-2xl bg-amber-400 text-black text-xs font-bold shadow cursor-pointer">
+                  Dengarkan Rekaman Naya & Dobrak Ruang Arsip ›
+                </button>
+              ` : `<span class="inline-block text-[10px] text-emerald-300 font-semibold">✓ Ruang Arsip & Kotak Besi Ditemukan</span>`}
+            </div>
+          ` : ''}
+
+          ${stage >= 2 ? `
+            <div class="rounded-[24px] liquid-glass p-4 space-y-2.5 animate-pop">
+              <span class="text-[10px] font-mono text-sky-300">RUANG BAWAH TANAH • KONFRONTASI PAK SURYA</span>
+              <p class="font-serif text-xs text-slate-100 leading-relaxed">
+                Di balik lemari arsip, tangga sempit menuju ruang bawah tanah terbuka. Pak Surya turun mengancam, namun Alana muncul dalam wujud aslinya yang tenang: <em>"Jangan sentuh buku saya."</em> Dinding runtuh, menyingkap tas, sepatu, ponsel, dan gelang persahabatan Alana.
+              </p>
+              <button onclick="finishGedungCExploration()" class="w-full py-3 rounded-2xl bg-sky-400 hover:bg-sky-300 text-slate-950 text-xs font-bold shadow cursor-pointer">
+                Hubungi Polisi & Lanjut ke Bab 6–7 ›
+              </button>
+            </div>
+          ` : ''}
+        </div>
+      `;
+    }
+
+    function advanceGedungC(nextStage) {
+      playSchoolBell();
+      gameState.gedungCStage = nextStage;
+      if (nextStage === 1) {
+        openChapterReader('bab4', () => {
+          renderGedungCApp(document.getElementById('app-viewport'));
+        });
+      } else if (nextStage === 2) {
+        gameState.act = 5;
+        openChapterReader('bab5', () => {
+          renderGedungCApp(document.getElementById('app-viewport'));
+        });
+      }
+    }
+
+    function finishGedungCExploration() {
+      gameState.act = 6;
+      gameState.badges.notes = 1;
+      gameState.chats.dimas.unread = 1;
+      setObjective("BAB 6 & 7", "Tiga Tahun yang Dicuri", "Cek chat Dimas & buka Surat & Suara", "22:12");
+      openChapterReader('bab6', () => {
+        gameState.activeChat = "dimas";
+        gameState.waScreen = "chat";
+        gameState.chats.dimas.unread = 0;
+        gameState.chats.dimas.choices = [
+          {
+            text: "Dim, lo baik-baik aja? Lo dapet pesan apa dari nomor Alana?",
+            empathy: 15,
+            courage: 10,
+            nextAction: "bab6_dimas_vanish"
+          }
+        ];
+        openApp('whatsapp');
+      });
+    }
+
+    /* -----------------------------------------------------------------
+       11. APP 5: SURAT & SUARA (LIQUID GLASS AUDIO PLAYER & LETTERS)
+    ------------------------------------------------------------------ */
+    function renderNotesAudioApp(container) {
+      container.innerHTML = `
+        <div class="liquid-glass-dark px-4 py-3 border-b border-white/15 flex items-center justify-between shrink-0">
+          <button onclick="goHome()" class="text-amber-300 text-xs font-semibold cursor-pointer">‹ Home</button>
+          <span class="text-xs font-bold text-white">Surat & Rekaman Suara</span>
+          <span class="text-[10px] text-amber-200">Arsip</span>
+        </div>
+
+        <div class="flex-1 overflow-y-auto p-4 space-y-3.5 bg-[#080a10] no-scrollbar">
+          <div class="p-4 rounded-[24px] liquid-glass space-y-2.5">
+            <div class="flex items-center justify-between">
+              <span class="text-[10px] font-mono text-indigo-300">🎙️ REKAMAN PONSEL LAMA NAYA</span>
+              <span class="text-[10px] text-slate-300">2023 • 00:24</span>
+            </div>
+            <div id="voice-wave" class="h-8 flex items-center gap-1 px-2">
+              <span class="w-1 bg-sky-300 rounded-full h-2"></span>
+              <span class="w-1 bg-sky-300 rounded-full h-4"></span>
+              <span class="w-1 bg-sky-300 rounded-full h-3"></span>
+              <span class="w-1 bg-sky-300 rounded-full h-5"></span>
+              <span class="w-1 bg-sky-300 rounded-full h-2"></span>
+              <span class="w-1 bg-sky-300 rounded-full h-4"></span>
+              <button onclick="playNayaVoiceMemo()" class="ml-auto px-3.5 py-1.5 rounded-full liquid-pill text-white text-[11px] font-bold cursor-pointer">
+                ▶ Putar Suara Alana
+              </button>
+            </div>
+            <p class="font-serif italic text-xs text-slate-100 leading-relaxed">
+              “Nay, kalau suatu hari sesuatu terjadi sama gue, tolong jangan benci Raka dan Dimas. Mereka bukan orang jahat. Mereka cuma takut.”
+            </p>
+          </div>
+
+          <div class="p-4 rounded-[24px] liquid-glass space-y-1.5">
+            <h4 class="text-xs font-bold text-amber-200">✉️ Surat Anonim dari Kotak Besi Gedung C</h4>
+            <p class="font-serif text-xs text-slate-200 leading-relaxed">
+              "Alana, maaf karena aku tidak membantumu. Aku melihat tubuhmu dibawa ke ruang bawah tanah. Aku juga melihat Pak Surya membakar semua bukti."
+            </p>
+          </div>
+
+          ${gameState.act >= 6 ? `
+            <div class="p-4 rounded-[24px] liquid-glass space-y-2 animate-pop">
+              <h4 class="text-xs font-bold text-amber-200">📜 Surat untuk Raka (Amplop Putih Naya)</h4>
+              <p class="font-serif text-xs text-white leading-relaxed">
+                "Raka, jangan habiskan hidupmu untuk menghukum dirimu sendiri. Kamu adalah orang pertama yang membuatku merasa sekolah bukan tempat yang menakutkan. Terima kasih sudah pernah menjadi temanku. — Alana"
+              </p>
+            </div>
+
+            <div class="p-4 rounded-[24px] liquid-glass space-y-2 animate-pop">
+              <h4 class="text-xs font-bold text-sky-200">📜 Surat untuk Dimas</h4>
+              <p class="font-serif text-xs text-white leading-relaxed">
+                "Dim, jangan jadikan malam itu sebagai alasan untuk berhenti tertawa. Dan satu lagi. Jangan lupa makan. Kamu selalu lupa. — Alana"
+              </p>
+            </div>
+
+            ${!gameState.callDone ? `
+              <button onclick="startAlanaIncomingCall()" class="w-full py-3.5 rounded-2xl bg-[#25D366] hover:bg-emerald-400 text-black font-bold text-xs shadow-lg transition cursor-pointer">
+                📞 Pukul 23.47 — Terima Panggilan dari Nomor Tak Dikenal
+              </button>
+            ` : ''}
+          ` : ''}
+        </div>
+      `;
+    }
+
+    function playNayaVoiceMemo() {
+      const wave = document.getElementById('voice-wave');
+      if (wave) wave.classList.add('wave-active');
+      playTone(392.0, 0.5, 0.04);
+      setTimeout(() => playTone(440.0, 0.6, 0.04), 500);
+      setTimeout(() => {
+        if (wave) wave.classList.remove('wave-active');
+      }, 2600);
+    }
+
+    /* -----------------------------------------------------------------
+       12. APP 6: INCOMING CALL FROM ALANA (DURATION 03:17)
+    ------------------------------------------------------------------ */
+    function startAlanaIncomingCall() {
+      document.getElementById('status-time').textContent = "23:47";
+      document.getElementById('call-label-top').textContent = "PANGGILAN MASUK • NOMOR TIDAK DIKENAL";
+      document.getElementById('call-caller-name').textContent = "Alana Prameswari";
+      document.getElementById('call-timer-text').textContent = "23:47 • SMA Arunika";
+      document.getElementById('call-dialogue-panel').classList.add('hidden');
+      document.getElementById('btn-answer-call').classList.remove('hidden');
+      document.getElementById('call-decline-text').textContent = "Tolak";
+      document.getElementById('incoming-call-screen').classList.remove('hidden');
+      playSchoolBell();
+    }
+
+    function answerAlanaCall() {
+      playTone(587.33, 0.2, 0.05);
+      document.getElementById('btn-answer-call').classList.add('hidden');
+      document.getElementById('call-decline-text').textContent = "Tutup Panggilan";
+      document.getElementById('call-label-top').textContent = "TERHUBUNG • ALANA PRAMESWARI";
+      document.getElementById('call-timer-text').textContent = "03:17";
+      document.getElementById('call-dialogue-panel').classList.remove('hidden');
+      renderCallDialogueStep(1);
+    }
+
+    function renderCallDialogueStep(step) {
+      const script = document.getElementById('call-script-line');
+      const btns = document.getElementById('call-choice-buttons');
+
+      if (step === 1) {
+        script.textContent = "“Raka? Besok kamu bisa datang ke sekolah? Aku mau pamit... Aku sudah memaafkan kamu sejak malam pertama.”";
+        btns.innerHTML = `
+          <button onclick="renderCallDialogueStep(2)" class="w-full text-left px-3.5 py-2.5 rounded-2xl liquid-pill text-xs text-sky-100 cursor-pointer">
+            "Terus kenapa lo nggak pulang, Lan? Gue belum sempat minta maaf."
+          </button>
+        `;
+      } else if (step === 2) {
+        script.textContent = "“Aku sudah pulang. Ke tempat yang nggak ada hujannya. Kalau nanti kamu lupa wajahku, jangan sedih. Kalau suatu hari kamu bahagia tanpa aku... jangan merasa bersalah.”";
+        btns.innerHTML = `
+          <button onclick="finishCallSequence()" class="w-full py-2.5 rounded-2xl bg-white text-black font-bold text-xs cursor-pointer">
+            Sambungan Terputus (Durasi 03:17) — Lanjut Malam Terakhir ›
+          </button>
+        `;
+      }
+    }
+
+    function finishCallSequence() {
+      gameState.callDone = true;
+      gameState.act = 8;
+      document.getElementById('incoming-call-screen').classList.add('hidden');
+      setObjective("BAB 8", "Malam Terakhir (22.30)", "Bawa bunga matahari ke kelas lama & pilih akhir cerita", "22:30");
+
+      openChapterReader('bab8', () => {
+        renderFinalDecisionModal();
+      });
+    }
+
+    /* -----------------------------------------------------------------
+       13. FINAL CHOICE & 3 UNLOCKABLE ENDINGS + POST-CREDITS
+    ------------------------------------------------------------------ */
+    function renderFinalDecisionModal() {
+      const vp = document.getElementById('app-viewport');
+      document.getElementById('home-screen').classList.add('hidden');
+      document.getElementById('app-container').classList.remove('hidden');
+
+      vp.innerHTML = `
+        <div class="liquid-glass-dark px-4 py-3 border-b border-white/15 flex items-center justify-between">
+          <span class="text-xs font-mono text-sky-300">EPILOG • PUKUL 07.00 PAGI</span>
+          <span class="text-[10px] text-slate-300">Pilihan Terakhir Raka</span>
+        </div>
+
+        <div class="flex-1 overflow-y-auto p-5 flex flex-col justify-between bg-[#06080f] space-y-4 no-scrollbar">
+          <div class="space-y-3">
+            <h3 class="text-base font-serif font-semibold text-white">Di Depan Batu Nisan Alana Prameswari</h3>
+            <p class="font-serif text-xs sm:text-sm text-slate-100 leading-relaxed">
+              Pukul 07.00 pagi. Kabut tipis menyelimuti pemakaman umum di pinggiran kota. Di batu nisan sederhana tertulis: <strong>ALANA PRAMESWARI — 12 November 2023</strong>. Raka meletakkan bunga matahari, Dimas meletakkan makanan ringan, dan Naya meletakkan kalung bulan sabitnya.
+            </p>
+            <p class="font-serif italic text-xs text-sky-200">
+              Apa yang akan Raka bisikkan di hadapan makam Alana?
+            </p>
+          </div>
+
+          <div class="space-y-2.5">
+            <button onclick="unlockEnding('canon')" class="w-full text-left p-3.5 rounded-[22px] liquid-glass space-y-1 cursor-pointer">
+              <span class="block text-[10px] font-bold text-sky-300">PILIHAN 1 • CANON TRUE ENDING</span>
+              <span class="block text-xs text-white font-medium">“Gue nggak akan lupa, Lan. Gue janji bakal terus hidup dan bahagia tanpa rasa bersalah.”</span>
+            </button>
+
+            <button onclick="unlockEnding('saksi')" class="w-full text-left p-3.5 rounded-[22px] liquid-glass space-y-1 cursor-pointer">
+              <span class="block text-[10px] font-bold text-amber-300">PILIHAN 2 • ENDING SAKSI KEBENARAN</span>
+              <span class="block text-xs text-white font-medium">“Gue bakal pastiin seluruh SMA Arunika tahu nama lo dan kebenaran di balik Gedung C.”</span>
+            </button>
+
+            <button onclick="unlockEnding('penyesalan')" class="w-full text-left p-3.5 rounded-[22px] liquid-glass space-y-1 cursor-pointer">
+              <span class="block text-[10px] font-bold text-rose-300">PILIHAN 3 • ENDING LINGKARAN PENYESALAN</span>
+              <span class="block text-xs text-white font-medium">“Maafin gue, Lan... gue nggak akan pernah bisa maafin diri gue sendiri.”</span>
+            </button>
+          </div>
+        </div>
+      `;
+    }
+
+    const ENDINGS_DATA = {
+      canon: {
+        id: "canon",
+        badge: "ENDING 1/3 • CANON TRUE ENDING",
+        title: "Nama yang Akhirnya Dipanggil",
+        text: [
+          "Tiga bulan kemudian, SMA Arunika merenovasi Gedung C dan membangun ruang memorial dengan foto Alana tersenyum lebar: 'Tidak semua orang yang pergi ingin dilupakan. Ada yang hanya ingin namanya tetap diingat.'",
+          "Suatu hari hujan, saat guru baru memanggil absensi dan berhenti pada nama 'Alana Prameswari?', suara lembut terdengar dari belakang kelas: 'Hadir, Bu.' Di kursi paling belakang tergeletak setangkai bunga matahari dengan catatan: 'Jangan lupa bahagia, ya. Itu aku yang sedang menyapamu. — Alana.'",
+          "Untuk pertama kalinya setelah sekian lama, Raka tersenyum tanpa merasa bersalah. Di buku absensi lama tertulis: TIGA ORANG YANG SELAMAT. SATU ORANG YANG MENUNGGU."
+        ]
+      },
+      saksi: {
+        id: "saksi",
+        badge: "ENDING 2/3 • ENDING SAKSI KEBENARAN",
+        title: "Suara dari Ruang Memorial",
+        text: [
+          "Raka, Dimas, dan Naya menyerahkan seluruh salinan Buku Biru, rekaman suara Naya, dan video 00.47 kepada media dan pihak berwajib hingga kasus SMA Arunika menjadi sorotan nasional.",
+          "Nama Alana Prameswari akhirnya diabadikan secara resmi sebagai nama perpustakaan baru SMA Arunika. Kursi pojok di kelas 12 IPA 2 tidak lagi terasa dingin—melainkan menjadi pengingat bahwa keberanian untuk bersuara tidak pernah sia-sia."
+        ]
+      },
+      penyesalan: {
+        id: "penyesalan",
+        badge: "ENDING 3/3 • ENDING LINGKARAN PENYESALAN",
+        title: "Bel Sekolah Pukul 23.47",
+        text: [
+          "Karena Raka menolak melepaskan rasa bersalahnya, setiap malam Jumat pukul 23.47 hujan kembali turun di kamarnya disertai suara ketukan pintu tiga kali.",
+          "Di meja belajar Raka, Buku Biru kembali muncul dengan satu baris tambahan di daftar absensi: 'Raka Aditya — Menunggu di Kursi Pojok.'"
+        ]
+      }
+    };
+
+    function unlockEnding(key) {
+      const end = ENDINGS_DATA[key];
+      if (!end) return;
+
+      if (!gameState.unlockedEndings.includes(end.id)) {
+        gameState.unlockedEndings.push(end.id);
+        localStorage.setItem("absensi_terakhir_endings", JSON.stringify(gameState.unlockedEndings));
+      }
+
+      document.getElementById('widget-absensi-status').innerHTML = `Status: <span class="text-emerald-300 font-semibold">ABSENSI SELESAI</span>`;
+      document.getElementById('ending-badge').textContent = end.badge;
+      document.getElementById('ending-title').textContent = end.title;
+      document.getElementById('ending-subtitle').textContent = "TAMAT • SMA ARUNIKA";
+
+      const box = document.getElementById('ending-content-box');
+      box.innerHTML = end.text.map(p => `<p class="font-serif text-xs sm:text-sm text-slate-100 leading-relaxed">${p}</p>`).join('');
+
+      document.getElementById('btn-post-credits').classList.remove('hidden');
+      document.getElementById('ending-overlay').classList.remove('hidden');
+      playTone(659.25, 0.35, 0.05);
+    }
+
+    function showPostCreditsScene() {
+      playSchoolBell();
+      playKnockSound();
+      document.getElementById('ending-badge').textContent = "POST-CREDITS • CATATAN TERAKHIR";
+      document.getElementById('ending-title').textContent = "Pukul 23.47 — Tiga Tahun Kemudian";
+      document.getElementById('ending-subtitle').textContent = "SELESAI";
+
+      const box = document.getElementById('ending-content-box');
+      box.innerHTML = `
+        <p class="font-serif text-xs sm:text-sm text-slate-100 leading-relaxed">
+          Tiga tahun setelah kejadian itu, seorang petugas kebersihan menemukan buku biru di ruang kelas 12 IPA 2 yang sudah tidak digunakan. Pada halaman terakhir terdapat daftar absensi:
+        </p>
+        <div class="p-3.5 rounded-2xl bg-black/65 border border-rose-500/35 font-mono text-xs space-y-1 text-slate-100">
+          <p>1. Raka Aditya — <span class="text-emerald-400">Hadir.</span></p>
+          <p>2. Dimas Pratama — <span class="text-emerald-400">Hadir.</span></p>
+          <p>3. Naya Putri — <span class="text-emerald-400">Hadir.</span></p>
+          <p>4. Alana Prameswari — <span class="text-emerald-400">Hadir.</span></p>
+          <p class="pt-1 border-t border-white/15 text-rose-400 font-bold">5. Pak Surya — Tidak Hadir.</p>
+        </div>
+        <p class="font-serif italic text-xs sm:text-sm text-sky-200 leading-relaxed">
+          Kemudian terdengar suara bel sekolah. Padahal, saat itu pukul 23.47. Tok. Tok. Tok. Dari dalam kelas terdengar suara seorang siswi: “Bu… Besok saya boleh pulang?”
+        </p>
+      `;
+      document.getElementById('btn-post-credits').classList.add('hidden');
+    }
+
+    function closeEndingToChapters() {
+      document.getElementById('ending-overlay').classList.add('hidden');
+      openApp('chapters');
+    }
+
+    /* -----------------------------------------------------------------
+       14. OTHER APPS: TWITTER MENFESS, PHONE, ABSENSI & CHAPTER SELECT
+    ------------------------------------------------------------------ */
+    function renderTwitterApp(container) {
+      const posts = [
+        { user: "Arunika Menfess", handle: "@arunikafess", time: "15m", text: "ark! serius nanya, ada yang pernah denger suara ketukan pintu 3x dari Gedung C jam 23.47?? katanya kalau ditanya jangan jawab nama asli 😭" },
+        { user: "Anonim 12 IPA", handle: "@alumni23", time: "1j", text: "tahun 2023 dulu ada satu siswi pindahan yang jago gambar dan selalu bawa buku tulis biru. anehnya namanya hilang dari buku induk sekolah." },
+        { user: "Dimas P.", handle: "@dimaspratama", time: "2j", text: "kursi pojok 12 IPA 2 hari ini dingin banget padahal jendela ketutup rapat." }
+      ];
+      container.innerHTML = `
+        <div class="liquid-glass-dark px-4 py-3 border-b border-white/15 flex items-center justify-between">
+          <button onclick="goHome()" class="text-sky-300 text-xs font-semibold cursor-pointer">‹ Home</button>
+          <span class="text-xs font-bold text-white">Arunika Menfess</span>
+          <span class="w-8"></span>
+        </div>
+        <div class="flex-1 overflow-y-auto divide-y divide-white/10 bg-[#07090f] no-scrollbar">
+          ${posts.map(p => `
+            <div class="p-4 space-y-1">
+              <div class="flex items-center gap-1.5 text-xs">
+                <span class="font-bold text-white">${p.user}</span>
+                <span class="text-slate-400">${p.handle} · ${p.time}</span>
+              </div>
+              <p class="text-xs text-slate-200 leading-relaxed">${p.text}</p>
+            </div>
+          `).join('')}
+        </div>
+      `;
+    }
+
+    function renderPhoneHistoryApp(container) {
+      container.innerHTML = `
+        <div class="liquid-glass-dark px-4 py-3 border-b border-white/15 flex items-center justify-between">
+          <button onclick="goHome()" class="text-emerald-300 text-xs font-semibold cursor-pointer">‹ Home</button>
+          <span class="text-xs font-bold text-white">Riwayat Panggilan</span>
+          <span class="w-8"></span>
+        </div>
+        <div class="flex-1 p-4 space-y-3 bg-[#07090f]">
+          <div class="p-3.5 rounded-[22px] liquid-glass flex items-center justify-between">
+            <div>
+              <p class="text-xs font-bold ${gameState.callDone ? 'text-sky-200' : 'text-rose-300'}">Alana Prameswari (Nomor Tak Dikenal)</p>
+              <p class="text-[10px] font-mono text-slate-300 mt-0.5">23:47 WIB • Durasi 03:17</p>
+            </div>
+            <button onclick="startAlanaIncomingCall()" class="px-3.5 py-1.5 rounded-full liquid-pill text-emerald-300 text-[10px] font-bold cursor-pointer">
+              Putar
+            </button>
+          </div>
+          <div class="p-3.5 rounded-[22px] liquid-glass flex items-center justify-between">
+            <div>
+              <p class="text-xs font-bold text-white">Dimas Pratama</p>
+              <p class="text-[10px] text-slate-300 mt-0.5">Ponsel • Kemarin</p>
+            </div>
+            <span class="text-[10px] text-slate-400">Keluar</span>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderAbsensiApp(container) {
+      const done = gameState.callDone;
+      container.innerHTML = `
+        <div class="liquid-glass-dark px-4 py-3 border-b border-white/15 flex items-center justify-between">
+          <button onclick="goHome()" class="text-sky-300 text-xs font-semibold cursor-pointer">‹ Home</button>
+          <span class="text-xs font-bold text-white">Daftar Absensi 12 IPA 2</span>
+          <span class="text-[10px] font-mono text-rose-300">SMA Arunika</span>
+        </div>
+        <div class="flex-1 overflow-y-auto p-4 space-y-2.5 bg-[#070b14] font-mono text-xs no-scrollbar">
+          <div class="p-3.5 rounded-2xl liquid-glass flex justify-between"><span>01. Aditya Raka</span><span class="text-emerald-300">Hadir</span></div>
+          <div class="p-3.5 rounded-2xl liquid-glass flex justify-between"><span>02. Dimas Pratama</span><span class="text-emerald-300">Hadir</span></div>
+          <div class="p-3.5 rounded-2xl liquid-glass flex justify-between"><span>03. Naya Putri</span><span class="text-emerald-300">Hadir</span></div>
+          <div class="p-3.5 rounded-2xl liquid-glass border-rose-400/40 flex justify-between">
+            <span class="text-rose-200 font-bold">04. Alana Prameswari</span>
+            <span class="text-rose-300">${done ? 'ABSENSI SELESAI' : 'Tidak Tercatat'}</span>
+          </div>
+          ${done ? `
+            <div class="p-3.5 rounded-2xl liquid-glass border-red-400/40 flex justify-between">
+              <span class="text-red-300">05. Pak Surya</span>
+              <span class="text-red-300 font-bold">Tidak Hadir</span>
+            </div>
+          ` : ''}
+        </div>
+      `;
+    }
+
+    function renderChaptersEndingsApp(container) {
+      const chaptersList = Object.values(STORY_CHAPTERS);
+      const endingsList = Object.values(ENDINGS_DATA);
+
+      container.innerHTML = `
+        <div class="liquid-glass-dark px-4 py-3 border-b border-white/15 flex items-center justify-between shrink-0">
+          <button onclick="goHome()" class="text-indigo-300 text-xs font-semibold cursor-pointer">‹ Home</button>
+          <span class="text-xs font-bold text-white">Daftar Bab & Ending</span>
+          <span class="text-[10px] text-slate-300">${gameState.unlockedEndings.length}/3 Ending</span>
+        </div>
+
+        <div class="flex-1 overflow-y-auto p-4 space-y-4 bg-[#070910] no-scrollbar">
+          <div class="space-y-2">
+            <h4 class="text-[11px] font-bold uppercase tracking-wider text-sky-300">Naskah Lengkap (Prolog – Bab 8)</h4>
+            ${chaptersList.map(ch => `
+              <button onclick="openChapterReader('${ch.id}')" class="w-full text-left p-3.5 rounded-[22px] liquid-glass flex items-center justify-between cursor-pointer">
+                <div>
+                  <p class="text-[10px] font-mono text-slate-300">${ch.tag}</p>
+                  <p class="text-xs font-bold text-white mt-0.5">${ch.title}</p>
+                </div>
+                <span class="text-xs text-sky-300 font-semibold">Baca ›</span>
+              </button>
+            `).join('')}
+          </div>
+
+          <div class="space-y-2">
+            <h4 class="text-[11px] font-bold uppercase tracking-wider text-amber-300">Koleksi Ending (${gameState.unlockedEndings.length}/3)</h4>
+            ${endingsList.map(e => {
+              const unlocked = gameState.unlockedEndings.includes(e.id);
+              return `
+                <div class="p-3.5 rounded-[22px] liquid-glass ${unlocked ? '' : 'opacity-60'}">
+                  <p class="text-[10px] font-bold ${unlocked ? 'text-amber-300' : 'text-slate-400'}">${unlocked ? e.badge : '🔒 TERKUNCI'}</p>
+                  <p class="text-xs font-bold text-white mt-0.5">${unlocked ? e.title : 'Selesaikan Bab 8 untuk membuka'}</p>
+                </div>
+              `;
+            }).join('')}
+          </div>
+
+          <div class="grid grid-cols-2 gap-2 pt-1">
+            <button onclick="renderFinalDecisionModal()" class="py-3 rounded-2xl liquid-pill text-sky-200 text-xs font-bold cursor-pointer">
+              Pilih Ending Bab 8
+            </button>
+            <button onclick="resetStoryProgress()" class="py-3 rounded-2xl liquid-pill text-rose-200 text-xs font-bold cursor-pointer">
+              Ulang dari Prolog
+            </button>
+          </div>
+        </div>
+      `;
+    }
+
+    function resetStoryProgress() {
+      gameState.act = 1;
+      gameState.courage = 50;
+      gameState.empathy = 50;
+      gameState.photosUnlocked = false;
+      gameState.gedungCStage = 0;
+      gameState.callDone = false;
+      gameState.waScreen = "list";
+      gameState.activeChat = "dimas";
+      gameState.notebookPageIdx = 0;
+      gameState.badges = { whatsapp: 3, notebook: 1, photos: 0, notes: 0, gedungc: 0, twitter: 1, phone: 0 };
+
+      gameState.chats.dimas.unread = 2;
+      gameState.chats.dimas.messages = [
+        { from: "them", text: "Rak, lo tadi denger suara dari kursi pojok belakang kan?!", time: "10:14" },
+        { from: "them", text: "Pas Bu Ratih manggil 'Alana Prameswari', merinding sekelas anjir...", time: "10:15" }
+      ];
+      gameState.chats.dimas.choices = [
+        { text: "Denger Dim. Di meja pojok itu muncul buku tulis biru basah.", empathy: 10, courage: 10, nextAction: "bab1_dimas_reply" },
+        { text: "Paling cuma halusinasi atau kerjaan anak kelas sebelah.", empathy: 0, courage: 5, nextAction: "bab1_dimas_reply" }
+      ];
+      gameState.chats.naya.unread = 1;
+      gameState.chats.naya.messages = [
+        { from: "them", text: "Raka, jangan buka buku biru itu lagi. Kalau lo masih mau hidup normal, jauhin Gedung C.", time: "12:30" }
+      ];
+      gameState.chats.naya.choices = [];
+      gameState.chats.alana.hiddenUntilUnlock = true;
+      gameState.chats.alana.messages = [];
+      gameState.chats.alana.choices = [];
+
+      setObjective("BAB 1", "Kursi Kosong di Sudut Kelas", "Balas WhatsApp Dimas & cek Buku Biru", "23:47");
+      document.getElementById('app-container').classList.add('hidden');
+      document.getElementById('home-screen').classList.remove('hidden');
+      updateBadges();
+    }
+  </script>
+</body>
+</html>
